@@ -12,6 +12,8 @@ import nodemailer from "nodemailer";
 import { createClient } from "@supabase/supabase-js";
 import OpenAI from "openai";
 import PDFDocument from "pdfkit";
+import multer from "multer";
+import { parseInvoiceWithAI } from "./backend/services/invoiceAIParserService.js";
 import Razorpay from "razorpay";
 import crypto from "crypto";
 import path from "path";
@@ -580,6 +582,27 @@ app.post("/api/send-invoice", requireAuth, async (req, res) => {
     res.status(500).json({ 
       message: err instanceof Error ? err.message : "Unable to send the invoice email. Please try again." 
     });
+  }
+});
+
+// ── AI Invoice extraction via file upload (requires auth) ───────
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
+  fileFilter: (_req, file, cb) => {
+    const allowed = ["application/pdf", "image/png", "image/jpeg", "image/jpg"];
+    cb(null, allowed.includes(file.mimetype));
+  },
+});
+
+app.post("/api/invoices/ai-extract", requireAuth, upload.single("file"), async (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ message: "No file uploaded. Supported: PDF, PNG, JPG." });
+    const extracted = await parseInvoiceWithAI(req.file.buffer, req.file.mimetype);
+    res.json({ success: true, data: extracted });
+  } catch (err) {
+    const status = err.status || 500;
+    res.status(status).json({ message: err.message || "Extraction failed.", raw: err.raw });
   }
 });
 

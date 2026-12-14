@@ -47,6 +47,7 @@ import { getDashboardData } from "./utils/dashboardApi";
 import BankAccountsCard from "./components/BankAccountsCard";
 import GoogleDriveCard from "./components/GoogleDriveCard";
 import ImportInvoicePage from "./components/ImportInvoicePage";
+import AIInvoiceImport from "./components/AIInvoiceImport";
 import DashboardPage from "./components/DashboardPage";
 import PlanCard from "./components/PlanCard";
 import { fetchUserPlan, activatePlan } from "./utils/plan";
@@ -1665,7 +1666,7 @@ function pathToPage(pathname) {
   return entry ? entry[0] : "dashboard";
 }
 
-function InvoiceTypePicker({ onSelect, onClose }) {
+function InvoiceTypePicker({ onSelect, onClose, onAIImport }) {
   return (
     <div style={{
       position: "fixed", inset: 0, background: "rgba(0,0,0,0.45)", zIndex: 1000,
@@ -1673,10 +1674,10 @@ function InvoiceTypePicker({ onSelect, onClose }) {
     }}>
       <div style={{
         background: "var(--surface1, #fff)", borderRadius: 16, padding: "32px 28px",
-        width: 420, maxWidth: "90vw", boxShadow: "0 8px 40px rgba(0,0,0,0.18)"
+        width: 440, maxWidth: "90vw", boxShadow: "0 8px 40px rgba(0,0,0,0.18)"
       }}>
-        <h2 style={{ margin: "0 0 6px", fontSize: "1.15rem" }}>Choose Invoice Type</h2>
-        <p style={{ margin: "0 0 24px", fontSize: "0.85rem", color: "var(--muted)" }}>Select the type of invoice you want to create.</p>
+        <h2 style={{ margin: "0 0 6px", fontSize: "1.15rem" }}>Create Invoice</h2>
+        <p style={{ margin: "0 0 24px", fontSize: "0.85rem", color: "var(--muted)" }}>Choose how you want to create this invoice.</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <button type="button" onClick={() => onSelect("standard")} style={{
             textAlign: "left", padding: "16px 18px", borderRadius: 10, border: "1.5px solid var(--border)",
@@ -1695,8 +1696,20 @@ function InvoiceTypePicker({ onSelect, onClose }) {
             onMouseEnter={e => e.currentTarget.style.borderColor = "var(--accent)"}
             onMouseLeave={e => e.currentTarget.style.borderColor = "var(--border)"}
           >
-            <div style={{ fontWeight: 700, fontSize: "0.95rem", marginBottom: 4 }}>PO</div>
+            <div style={{ fontWeight: 700, fontSize: "0.95rem", marginBottom: 4 }}>PO Invoice</div>
             <div style={{ fontSize: "0.8rem", color: "var(--muted)" }}>Invoice linked to a Purchase Order — includes PO Number, PO Date and PO Amount fields.</div>
+          </button>
+          <button type="button" onClick={onAIImport} style={{
+            textAlign: "left", padding: "16px 18px", borderRadius: 10,
+            border: "1.5px solid #6366f1",
+            background: "linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%)",
+            cursor: "pointer", transition: "border-color 0.15s"
+          }}
+            onMouseEnter={e => e.currentTarget.style.borderColor = "#4f46e5"}
+            onMouseLeave={e => e.currentTarget.style.borderColor = "#6366f1"}
+          >
+            <div style={{ fontWeight: 700, fontSize: "0.95rem", marginBottom: 4, color: "#4f46e5" }}> Import from PDF / Image</div>
+            <div style={{ fontSize: "0.8rem", color: "#6366f1" }}>Upload an existing invoice — AI will extract and fill the form automatically.</div>
           </button>
         </div>
         <button type="button" onClick={onClose} style={{
@@ -1783,6 +1796,7 @@ function InvoiceStudio({ authUser, onLogout }) {
   const [receiptModalOpen, setReceiptModalOpen] = useState(false);
   const [combinedPdfOpen, setCombinedPdfOpen] = useState(false);
   const [typePickerOpen, setTypePickerOpen] = useState(false);
+  const [aiImportOpen, setAIImportOpen] = useState(false);
   const [userPlan, setUserPlan] = useState(null);
   const [creditNotes, setCreditNotes] = useState([]);
   const [pendingCNInvoice, setPendingCNInvoice] = useState(null);
@@ -2088,6 +2102,26 @@ function InvoiceStudio({ authUser, onLogout }) {
   function handlePickInvoiceType(type) {
     setTypePickerOpen(false);
     setCurrentInvoice(createNewInvoice(services[0] || null, drafts, type, companyProfile, activeFYRef.current));
+    previousPage.current = activePage;
+    setActivePage("create");
+  }
+
+  function handleAIImportApply(extractedData) {
+    setAIImportOpen(false);
+    setTypePickerOpen(false);
+    const base = createNewInvoice(services[0] || null, drafts, "standard", companyProfile, activeFYRef.current);
+    setCurrentInvoice({
+      ...base,
+      ...extractedData,
+      id: base.id,
+      invoiceNumber: extractedData.invoiceNumber || base.invoiceNumber,
+      serviceId: base.serviceId,
+      serviceName: base.serviceName,
+      financial_year_id: base.financial_year_id,
+      buyer: { ...base.buyer, ...extractedData.buyer },
+      consignee: { ...base.consignee, ...extractedData.consignee },
+      items: extractedData.items?.length ? extractedData.items : base.items,
+    });
     previousPage.current = activePage;
     setActivePage("create");
   }
@@ -2504,7 +2538,14 @@ function InvoiceStudio({ authUser, onLogout }) {
     <FYProvider userId={authUser?.id} companyId={activeProfileId !== "default" ? activeProfileId : null}>
       <FYConsumer activeFYRef={activeFYRef} />
       <div className="app-shell">
-        {typePickerOpen && <InvoiceTypePicker onSelect={handlePickInvoiceType} onClose={() => setTypePickerOpen(false)} />}
+        {typePickerOpen && <InvoiceTypePicker onSelect={handlePickInvoiceType} onClose={() => setTypePickerOpen(false)} onAIImport={() => { setTypePickerOpen(false); setAIImportOpen(true); }} />}
+        {aiImportOpen && (
+          <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.45)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ background: "var(--surface1, #fff)", borderRadius: 16, width: 600, maxWidth: "95vw", boxShadow: "0 8px 40px rgba(0,0,0,0.18)", overflow: "hidden" }}>
+              <AIInvoiceImport onApply={handleAIImportApply} onCancel={() => setAIImportOpen(false)} />
+            </div>
+          </div>
+        )}
         <Sidebar activePage={activePage} onNavigate={navigate} onCreateInvoice={handleCreateInvoice} authUser={authUser} onLogout={onLogout} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} userPlan={userPlan} companyProfiles={companyProfiles} activeProfileId={activeProfileId} onSwitchCompany={handleSwitchCompany} />
         <main className="main-content">
           {/* Admin-only view - show only admin page */}
