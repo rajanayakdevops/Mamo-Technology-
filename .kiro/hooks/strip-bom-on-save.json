@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Strip BOM on App.jsx save",
+      "trigger": "PostFileSave",
+      "description": "Strips UTF-8 BOM from App.jsx on every save to prevent the recurring iimport parse error",
+      "matcher": "App\\.jsx$",
+      "action": {
+        "type": "command",
+        "command": "powershell -Command \"$p=$env:KIRO_FILE_PATH; if(!$p){exit 0}; $b=[System.IO.File]::ReadAllBytes($p); $s=0; while($s+2 -lt $b.Length -and $b[$s] -eq 0xEF -and $b[$s+1] -eq 0xBB -and $b[$s+2] -eq 0xBF){$s+=3}; if($s -gt 0){$c=[System.Text.Encoding]::UTF8.GetString($b[$s..($b.Length-1)]); [System.IO.File]::WriteAllText($p,$c,(New-Object System.Text.UTF8Encoding($false))); Write-Host 'BOM stripped'}\""
+      }
+    }
+  ]
+}

@@ -1,0 +1,1362 @@
+[
+    {
+        "code": "995411",
+        "description": "Construction of residential buildings (multi/single dwelling)"
+    },
+    {
+        "code": "995412",
+        "description": "Construction of other residential buildings (hostels, old age homes, orphanages)"
+    },
+    {
+        "code": "995413",
+        "description": "Construction of industrial buildings (workshops, storage, production)"
+    },
+    {
+        "code": "995414",
+        "description": "Construction of commercial buildings (offices, malls, hotels, airports)"
+    },
+    {
+        "code": "995415",
+        "description": "Construction of non-residential buildings (hospitals, courts, schools)"
+    },
+    {
+        "code": "995416",
+        "description": "Construction of other buildings not elsewhere classified"
+    },
+    {
+        "code": "995419",
+        "description": "Repair, renovation, alteration of buildings"
+    },
+    {
+        "code": "995421",
+        "description": "Construction of roads, highways, bridges, tunnels, runways"
+    },
+    {
+        "code": "995422",
+        "description": "Construction of waterways, harbors, dams, irrigation works"
+    },
+    {
+        "code": "995423",
+        "description": "Construction of pipelines, power lines, communication cables"
+    },
+    {
+        "code": "995424",
+        "description": "Construction of sewage pipelines, local water and electricity cables"
+    },
+    {
+        "code": "995425",
+        "description": "Construction of industrial plants and mines"
+    },
+    {
+        "code": "995426",
+        "description": "Construction of power plants and related infrastructure"
+    },
+    {
+        "code": "995427",
+        "description": "Construction of recreation and outdoor sport facilities"
+    },
+    {
+        "code": "995428",
+        "description": "General construction of other civil engineering works"
+    },
+    {
+        "code": "995429",
+        "description": "Repair, renovation of civil engineering constructions"
+    },
+    {
+        "code": "995431",
+        "description": "Demolition of structures, trees for construction"
+    },
+    {
+        "code": "995432",
+        "description": "Site formation and clearance services"
+    },
+    {
+        "code": "995433",
+        "description": "Earthmoving and excavation services"
+    },
+    {
+        "code": "995434",
+        "description": "Installation of septic systems and drilling of water wells"
+    },
+    {
+        "code": "995435",
+        "description": "Site preparation services not elsewhere classified"
+    },
+    {
+        "code": "995439",
+        "description": "Repair and conservation of site preparation works"
+    },
+    {
+        "code": "995441",
+        "description": "Assembly and erection of prefabricated buildings"
+    },
+    {
+        "code": "995442",
+        "description": "Assembly and erection of other manufactured structures"
+    },
+    {
+        "code": "995443",
+        "description": "Installation of street furniture (benches, bus shelters, phone booths)"
+    },
+    {
+        "code": "995444",
+        "description": "Other erection and assembly services not elsewhere classified"
+    },
+    {
+        "code": "995449",
+        "description": "Repair and maintenance of assembled constructions"
+    },
+    {
+        "code": "995451",
+        "description": "Foundation and pile driving services"
+    },
+    {
+        "code": "995452",
+        "description": "Roof and building framing construction"
+    },
+    {
+        "code": "995453",
+        "description": "Waterproofing and roofing services"
+    },
+    {
+        "code": "995454",
+        "description": "Structural load-bearing concrete services"
+    },
+    {
+        "code": "995455",
+        "description": "Structural steelwork erection"
+    },
+    {
+        "code": "995456",
+        "description": "Structural masonry building works"
+    },
+    {
+        "code": "995457",
+        "description": "Scaffolding services for construction"
+    },
+    {
+        "code": "995458",
+        "description": "Special trade construction services not elsewhere classified"
+    },
+    {
+        "code": "995459",
+        "description": "Repair and maintenance of special trade constructions"
+    },
+    {
+        "code": "995461",
+        "description": "Electrical installation (wiring, fire alarm, burglar alarm)"
+    },
+    {
+        "code": "995462",
+        "description": "Plumbing and drainage works"
+    },
+    {
+        "code": "995463",
+        "description": "Installation of HVAC (heating, ventilation, air conditioning)"
+    },
+    {
+        "code": "995464",
+        "description": "Gas fixture installation services"
+    },
+    {
+        "code": "995465",
+        "description": "Insulation works"
+    },
+    {
+        "code": "995466",
+        "description": "Installation of lifts and escalators"
+    },
+    {
+        "code": "995468",
+        "description": "Other installation services not elsewhere classified"
+    },
+    {
+        "code": "995469",
+        "description": "Repair and maintenance of installations"
+    },
+    {
+        "code": "995471",
+        "description": "Glazing of glass windows, doors, walls"
+    },
+    {
+        "code": "995472",
+        "description": "Plastering of walls, ceilings, pillars"
+    },
+    {
+        "code": "995473",
+        "description": "Painting and finishing of buildings and walls"
+    },
+    {
+        "code": "995474",
+        "description": "Wall and floor tiling services"
+    },
+    {
+        "code": "995475",
+        "description": "Floor and wall papering and covering services"
+    },
+    {
+        "code": "995476",
+        "description": "Carpentry and joinery works for building completion"
+    },
+    {
+        "code": "995477",
+        "description": "Railing and fencing of buildings"
+    },
+    {
+        "code": "995478",
+        "description": "Other building finishing and completion services"
+    },
+    {
+        "code": "996311",
+        "description": "Short-term accommodation services (hotels, motels)"
+    },
+    {
+        "code": "996312",
+        "description": "Short-term accommodation in camping sites"
+    },
+    {
+        "code": "996321",
+        "description": "Long-term accommodation services (apartments, flats)"
+    },
+    {
+        "code": "996322",
+        "description": "Accommodation in paying guest, hostels, camps"
+    },
+    {
+        "code": "996329",
+        "description": "Other accommodation services not elsewhere classified"
+    },
+    {
+        "code": "996331",
+        "description": "Restaurant and cafe services including takeaway and delivery"
+    },
+    {
+        "code": "996332",
+        "description": "Food services by guest houses, inns, clubs, hotels"
+    },
+    {
+        "code": "996333",
+        "description": "Canteen and similar food services"
+    },
+    {
+        "code": "996334",
+        "description": "Catering services for events, exhibitions, marriage halls"
+    },
+    {
+        "code": "996335",
+        "description": "Catering services in transportation (flights, trains)"
+    },
+    {
+        "code": "996336",
+        "description": "Preparation and supply of food to transport operators"
+    },
+    {
+        "code": "996337",
+        "description": "Other food services on contractual basis"
+    },
+    {
+        "code": "996339",
+        "description": "Other food and beverage serving services"
+    },
+    {
+        "code": "996411",
+        "description": "Local transport of passengers by metro, bus, tramway"
+    },
+    {
+        "code": "996412",
+        "description": "Taxi and radio taxi services"
+    },
+    {
+        "code": "996413",
+        "description": "Coach charter and non-scheduled local bus services"
+    },
+    {
+        "code": "996414",
+        "description": "Other local land transportation of passengers"
+    },
+    {
+        "code": "996415",
+        "description": "Water transport of passengers (cruises, ferries)"
+    },
+    {
+        "code": "996416",
+        "description": "Sightseeing services by water, rail and air"
+    },
+    {
+        "code": "996419",
+        "description": "Other local passenger transportation services"
+    },
+    {
+        "code": "996421",
+        "description": "Long-distance rail transport of passengers"
+    },
+    {
+        "code": "996422",
+        "description": "Long-distance road transport of passengers (bus, coach)"
+    },
+    {
+        "code": "996423",
+        "description": "Long-distance taxi services"
+    },
+    {
+        "code": "996424",
+        "description": "Coastal and overseas water transport of passengers"
+    },
+    {
+        "code": "996425",
+        "description": "Scheduled domestic/international air transport of passengers"
+    },
+    {
+        "code": "996426",
+        "description": "Non-scheduled domestic/international air transport of passengers"
+    },
+    {
+        "code": "996427",
+        "description": "Space transport of passengers"
+    },
+    {
+        "code": "996429",
+        "description": "Other long-distance passenger transportation services"
+    },
+    {
+        "code": "996511",
+        "description": "Road transport of goods by trucks, lorries"
+    },
+    {
+        "code": "996512",
+        "description": "Rail transport of goods"
+    },
+    {
+        "code": "996513",
+        "description": "Transport of goods by refrigerated vehicles"
+    },
+    {
+        "code": "996514",
+        "description": "Transport of goods by tankers"
+    },
+    {
+        "code": "996515",
+        "description": "Coastal and overseas water transport of goods"
+    },
+    {
+        "code": "996516",
+        "description": "Air transport of goods"
+    },
+    {
+        "code": "996517",
+        "description": "Space transport of goods"
+    },
+    {
+        "code": "996519",
+        "description": "Other goods transport services not elsewhere classified"
+    },
+    {
+        "code": "996601",
+        "description": "Renting of road vehicles (cars, buses, trucks) with/without operator"
+    },
+    {
+        "code": "996602",
+        "description": "Renting of water vessels with/without operator"
+    },
+    {
+        "code": "996603",
+        "description": "Renting of aircraft with/without operator"
+    },
+    {
+        "code": "996609",
+        "description": "Renting of other transport vehicles not elsewhere classified"
+    },
+    {
+        "code": "996711",
+        "description": "Container handling services"
+    },
+    {
+        "code": "996712",
+        "description": "Customs House Agent services"
+    },
+    {
+        "code": "996713",
+        "description": "Clearing and forwarding services"
+    },
+    {
+        "code": "996719",
+        "description": "Other cargo and baggage handling services"
+    },
+    {
+        "code": "996721",
+        "description": "Refrigerated storage services"
+    },
+    {
+        "code": "996722",
+        "description": "Bulk gas or liquid storage services"
+    },
+    {
+        "code": "996729",
+        "description": "Other warehousing and storage services"
+    },
+    {
+        "code": "996731",
+        "description": "Railway towing and pushing services"
+    },
+    {
+        "code": "996739",
+        "description": "Other supporting services for railway transport"
+    },
+    {
+        "code": "996741",
+        "description": "Bus station services"
+    },
+    {
+        "code": "996742",
+        "description": "Operation of tunnels, bridges, roads, highways, expressways"
+    },
+    {
+        "code": "996743",
+        "description": "Parking lot services"
+    },
+    {
+        "code": "996744",
+        "description": "Towing of private and commercial vehicles"
+    },
+    {
+        "code": "996749",
+        "description": "Other supporting services for road transport"
+    },
+    {
+        "code": "996751",
+        "description": "Operation of ports, docks, lighthouses (excluding cargo handling)"
+    },
+    {
+        "code": "996752",
+        "description": "Berthing and pilotage services"
+    },
+    {
+        "code": "996753",
+        "description": "Vessel salvage and refloating services"
+    },
+    {
+        "code": "996759",
+        "description": "Other supporting services for water transport"
+    },
+    {
+        "code": "996761",
+        "description": "Airport operation and management (excluding cargo handling)"
+    },
+    {
+        "code": "996762",
+        "description": "Air traffic control services"
+    },
+    {
+        "code": "996763",
+        "description": "Other supporting services for air transport"
+    },
+    {
+        "code": "996764",
+        "description": "Space transport support services"
+    },
+    {
+        "code": "996791",
+        "description": "Goods transport agency (GTA) services by road"
+    },
+    {
+        "code": "996792",
+        "description": "Goods transport agency services for other transport modes"
+    },
+    {
+        "code": "996793",
+        "description": "Other goods transport services"
+    },
+    {
+        "code": "996799",
+        "description": "Other supporting transport services not elsewhere classified"
+    },
+    {
+        "code": "996811",
+        "description": "Post office counter services and mail box rental"
+    },
+    {
+        "code": "996812",
+        "description": "Courier services (pickup and delivery of packages)"
+    },
+    {
+        "code": "996813",
+        "description": "Local delivery services"
+    },
+    {
+        "code": "996819",
+        "description": "Other delivery services not elsewhere classified"
+    },
+    {
+        "code": "996911",
+        "description": "Electricity transmission services"
+    },
+    {
+        "code": "996912",
+        "description": "Electricity distribution services"
+    },
+    {
+        "code": "996913",
+        "description": "Gas distribution services"
+    },
+    {
+        "code": "996921",
+        "description": "Water distribution services"
+    },
+    {
+        "code": "996922",
+        "description": "Hot water, steam and air conditioning supply services"
+    },
+    {
+        "code": "996929",
+        "description": "Other water distribution services"
+    },
+    {
+        "code": "997111",
+        "description": "Central banking services"
+    },
+    {
+        "code": "997112",
+        "description": "Deposit services"
+    },
+    {
+        "code": "997113",
+        "description": "Credit-granting services (loans, guarantees, securities)"
+    },
+    {
+        "code": "997114",
+        "description": "Financial leasing services"
+    },
+    {
+        "code": "997119",
+        "description": "Other financial services not elsewhere classified"
+    },
+    {
+        "code": "997120",
+        "description": "Investment banking services"
+    },
+    {
+        "code": "997131",
+        "description": "Pension fund services"
+    },
+    {
+        "code": "997132",
+        "description": "Life insurance services (excluding reinsurance)"
+    },
+    {
+        "code": "997133",
+        "description": "Health and accident insurance services"
+    },
+    {
+        "code": "997134",
+        "description": "Motor vehicle insurance services"
+    },
+    {
+        "code": "997135",
+        "description": "Transport insurance (aviation, marine, other)"
+    },
+    {
+        "code": "997136",
+        "description": "Travel insurance and freight insurance services"
+    },
+    {
+        "code": "997137",
+        "description": "Property insurance services"
+    },
+    {
+        "code": "997139",
+        "description": "Other non-life insurance services"
+    },
+    {
+        "code": "997141",
+        "description": "Life reinsurance services"
+    },
+    {
+        "code": "997142",
+        "description": "Health and accident reinsurance services"
+    },
+    {
+        "code": "997143",
+        "description": "Motor vehicle reinsurance services"
+    },
+    {
+        "code": "997144",
+        "description": "Transport reinsurance services"
+    },
+    {
+        "code": "997145",
+        "description": "Freight reinsurance services"
+    },
+    {
+        "code": "997146",
+        "description": "Property reinsurance services"
+    },
+    {
+        "code": "997149",
+        "description": "Other non-life reinsurance services"
+    },
+    {
+        "code": "997151",
+        "description": "Investment banking (corporate finance, M&A, venture capital)"
+    },
+    {
+        "code": "997152",
+        "description": "Securities and commodities brokerage services"
+    },
+    {
+        "code": "997153",
+        "description": "Portfolio management services"
+    },
+    {
+        "code": "997154",
+        "description": "Custody and trust services"
+    },
+    {
+        "code": "997155",
+        "description": "Financial market administration services"
+    },
+    {
+        "code": "997156",
+        "description": "Financial consultancy services"
+    },
+    {
+        "code": "997157",
+        "description": "Foreign exchange services"
+    },
+    {
+        "code": "997158",
+        "description": "Financial transaction processing and clearing services"
+    },
+    {
+        "code": "997159",
+        "description": "Other financial sector support services"
+    },
+    {
+        "code": "997161",
+        "description": "Insurance agency and brokerage services"
+    },
+    {
+        "code": "997162",
+        "description": "Insurance policy adjustment services"
+    },
+    {
+        "code": "997163",
+        "description": "Actuarial services"
+    },
+    {
+        "code": "997164",
+        "description": "Pension fund management services"
+    },
+    {
+        "code": "997169",
+        "description": "Other pension, insurance and auxiliary services"
+    },
+    {
+        "code": "997171",
+        "description": "Holding equity in subsidiary companies"
+    },
+    {
+        "code": "997172",
+        "description": "Holding securities and assets of trusts and funds"
+    },
+    {
+        "code": "997211",
+        "description": "Leasing or renting of residential properties"
+    },
+    {
+        "code": "997212",
+        "description": "Leasing or renting of non-residential properties"
+    },
+    {
+        "code": "997213",
+        "description": "Trading of buildings"
+    },
+    {
+        "code": "997214",
+        "description": "Trading of time-shared properties"
+    },
+    {
+        "code": "997215",
+        "description": "Trading of sub-divided and unoccupied land"
+    },
+    {
+        "code": "997221",
+        "description": "Property management services (fee/commission basis)"
+    },
+    {
+        "code": "997222",
+        "description": "Building sales services (fee/commission basis)"
+    },
+    {
+        "code": "997223",
+        "description": "Land buying and selling services (fee/commission basis)"
+    },
+    {
+        "code": "997224",
+        "description": "Real estate appraisal services"
+    },
+    {
+        "code": "997311",
+        "description": "Leasing or rental of transport equipment and containers"
+    },
+    {
+        "code": "997312",
+        "description": "Leasing or rental of agricultural equipment and machinery"
+    },
+    {
+        "code": "997313",
+        "description": "Leasing or rental of construction equipment and machinery"
+    },
+    {
+        "code": "997314",
+        "description": "Leasing or rental of office equipment (excluding computers)"
+    },
+    {
+        "code": "997315",
+        "description": "Leasing or rental of computers and IT equipment"
+    },
+    {
+        "code": "997316",
+        "description": "Leasing or rental of telecommunications equipment"
+    },
+    {
+        "code": "997317",
+        "description": "Leasing or rental of other machinery and equipment"
+    },
+    {
+        "code": "997319",
+        "description": "Leasing or rental of other goods not elsewhere classified"
+    },
+    {
+        "code": "997321",
+        "description": "Licensing of intellectual property (patents, trademarks)"
+    },
+    {
+        "code": "997322",
+        "description": "Licensing of original works (books, software, music, films)"
+    },
+    {
+        "code": "997331",
+        "description": "Leasing or rental of personal and household goods"
+    },
+    {
+        "code": "997411",
+        "description": "Legal advisory and representation services"
+    },
+    {
+        "code": "997412",
+        "description": "Legal documentation and certification services"
+    },
+    {
+        "code": "997413",
+        "description": "Arbitration and conciliation services"
+    },
+    {
+        "code": "997414",
+        "description": "Other legal services not elsewhere classified"
+    },
+    {
+        "code": "997421",
+        "description": "Accounting and bookkeeping services"
+    },
+    {
+        "code": "997422",
+        "description": "Financial auditing services"
+    },
+    {
+        "code": "997423",
+        "description": "Tax consultancy and preparation services"
+    },
+    {
+        "code": "997424",
+        "description": "Insolvency and receivership services"
+    },
+    {
+        "code": "997425",
+        "description": "Other accounting services not elsewhere classified"
+    },
+    {
+        "code": "997431",
+        "description": "Management consulting and advisory services"
+    },
+    {
+        "code": "997432",
+        "description": "Business process management services"
+    },
+    {
+        "code": "997433",
+        "description": "Other management consulting services"
+    },
+    {
+        "code": "997441",
+        "description": "Architectural services"
+    },
+    {
+        "code": "997442",
+        "description": "Urban planning and landscape architectural services"
+    },
+    {
+        "code": "997443",
+        "description": "Engineering advisory and design services"
+    },
+    {
+        "code": "997444",
+        "description": "Project management services for construction"
+    },
+    {
+        "code": "997445",
+        "description": "Other engineering services not elsewhere classified"
+    },
+    {
+        "code": "997446",
+        "description": "Geological and geophysical consulting services"
+    },
+    {
+        "code": "997451",
+        "description": "Scientific research and development in natural sciences"
+    },
+    {
+        "code": "997452",
+        "description": "Scientific research and development in engineering"
+    },
+    {
+        "code": "997453",
+        "description": "Scientific research and development in social sciences"
+    },
+    {
+        "code": "997461",
+        "description": "Advertising services"
+    },
+    {
+        "code": "997462",
+        "description": "Market research and public opinion polling services"
+    },
+    {
+        "code": "997463",
+        "description": "Public relations services"
+    },
+    {
+        "code": "997464",
+        "description": "Other advertising and marketing services"
+    },
+    {
+        "code": "997465",
+        "description": "On-site advertising services"
+    },
+    {
+        "code": "997471",
+        "description": "Photographic services"
+    },
+    {
+        "code": "997472",
+        "description": "Translation and interpretation services"
+    },
+    {
+        "code": "997473",
+        "description": "Veterinary services"
+    },
+    {
+        "code": "997481",
+        "description": "Employment and staffing services"
+    },
+    {
+        "code": "997482",
+        "description": "Temporary staffing services"
+    },
+    {
+        "code": "997483",
+        "description": "Employer of record services"
+    },
+    {
+        "code": "997491",
+        "description": "Security and investigation services"
+    },
+    {
+        "code": "997492",
+        "description": "Cleaning services for buildings and industrial plants"
+    },
+    {
+        "code": "997493",
+        "description": "Packaging services"
+    },
+    {
+        "code": "997494",
+        "description": "Pest control and fumigation services"
+    },
+    {
+        "code": "997495",
+        "description": "Maintenance and repair of office and household equipment"
+    },
+    {
+        "code": "997499",
+        "description": "Other business support services not elsewhere classified"
+    },
+    {
+        "code": "997511",
+        "description": "General public administration services"
+    },
+    {
+        "code": "997512",
+        "description": "Regulation of health care, education, cultural services"
+    },
+    {
+        "code": "997513",
+        "description": "Regulation of business activities"
+    },
+    {
+        "code": "997514",
+        "description": "Ancillary services to government"
+    },
+    {
+        "code": "997521",
+        "description": "Foreign affairs services"
+    },
+    {
+        "code": "997522",
+        "description": "Defence services"
+    },
+    {
+        "code": "997523",
+        "description": "Public order and safety services"
+    },
+    {
+        "code": "997531",
+        "description": "Compulsory social security services"
+    },
+    {
+        "code": "997611",
+        "description": "Pre-primary education services"
+    },
+    {
+        "code": "997612",
+        "description": "Primary education services"
+    },
+    {
+        "code": "997613",
+        "description": "Secondary education services"
+    },
+    {
+        "code": "997614",
+        "description": "Higher secondary education services"
+    },
+    {
+        "code": "997621",
+        "description": "Higher education services (undergraduate)"
+    },
+    {
+        "code": "997622",
+        "description": "Higher education services (postgraduate)"
+    },
+    {
+        "code": "997631",
+        "description": "Technical and vocational training services"
+    },
+    {
+        "code": "997632",
+        "description": "Commercial training and coaching services"
+    },
+    {
+        "code": "997633",
+        "description": "Language training services"
+    },
+    {
+        "code": "997634",
+        "description": "Computer training services"
+    },
+    {
+        "code": "997635",
+        "description": "Other education and training services"
+    },
+    {
+        "code": "997641",
+        "description": "Sports and recreation education services"
+    },
+    {
+        "code": "997642",
+        "description": "Cultural education services"
+    },
+    {
+        "code": "997643",
+        "description": "Other education services not elsewhere classified"
+    },
+    {
+        "code": "997651",
+        "description": "Child day-care services"
+    },
+    {
+        "code": "997711",
+        "description": "Hospital services"
+    },
+    {
+        "code": "997712",
+        "description": "Medical and dental services"
+    },
+    {
+        "code": "997713",
+        "description": "Paramedical services"
+    },
+    {
+        "code": "997714",
+        "description": "Ambulance services"
+    },
+    {
+        "code": "997715",
+        "description": "Mental health services"
+    },
+    {
+        "code": "997716",
+        "description": "Physiotherapy and rehabilitation services"
+    },
+    {
+        "code": "997717",
+        "description": "Home health care services"
+    },
+    {
+        "code": "997718",
+        "description": "Other human health services"
+    },
+    {
+        "code": "997721",
+        "description": "Residential care services for elderly and disabled"
+    },
+    {
+        "code": "997722",
+        "description": "Residential care services for children"
+    },
+    {
+        "code": "997731",
+        "description": "Social services for elderly and disabled (non-residential)"
+    },
+    {
+        "code": "997732",
+        "description": "Social services for children (non-residential)"
+    },
+    {
+        "code": "997733",
+        "description": "Other social services not elsewhere classified"
+    },
+    {
+        "code": "997811",
+        "description": "Sewage and wastewater treatment services"
+    },
+    {
+        "code": "997812",
+        "description": "Solid waste collection services"
+    },
+    {
+        "code": "997813",
+        "description": "Solid waste treatment and disposal services"
+    },
+    {
+        "code": "997814",
+        "description": "Remediation and cleanup services"
+    },
+    {
+        "code": "997819",
+        "description": "Other environmental protection services"
+    },
+    {
+        "code": "997911",
+        "description": "Services of membership organizations (business, employers)"
+    },
+    {
+        "code": "997912",
+        "description": "Services of professional organizations"
+    },
+    {
+        "code": "997913",
+        "description": "Services of trade unions"
+    },
+    {
+        "code": "997914",
+        "description": "Services of religious organizations"
+    },
+    {
+        "code": "997915",
+        "description": "Services of political organizations"
+    },
+    {
+        "code": "997919",
+        "description": "Services of other membership organizations"
+    },
+    {
+        "code": "998211",
+        "description": "Software development and production services"
+    },
+    {
+        "code": "998212",
+        "description": "Software publishing services"
+    },
+    {
+        "code": "998213",
+        "description": "IT consulting and support services"
+    },
+    {
+        "code": "998214",
+        "description": "IT infrastructure and network management services"
+    },
+    {
+        "code": "998215",
+        "description": "Data processing and hosting services"
+    },
+    {
+        "code": "998216",
+        "description": "Web portal and e-commerce services"
+    },
+    {
+        "code": "998219",
+        "description": "Other IT and software services not elsewhere classified"
+    },
+    {
+        "code": "998221",
+        "description": "Publishing of books, periodicals and other publications"
+    },
+    {
+        "code": "998222",
+        "description": "Publishing of software"
+    },
+    {
+        "code": "998223",
+        "description": "Online content publishing services"
+    },
+    {
+        "code": "998231",
+        "description": "Motion picture production services"
+    },
+    {
+        "code": "998232",
+        "description": "Motion picture distribution services"
+    },
+    {
+        "code": "998233",
+        "description": "Motion picture projection services"
+    },
+    {
+        "code": "998234",
+        "description": "Radio and television broadcasting services"
+    },
+    {
+        "code": "998235",
+        "description": "Sound recording and music publishing services"
+    },
+    {
+        "code": "998236",
+        "description": "Performing arts and entertainment services"
+    },
+    {
+        "code": "998237",
+        "description": "News agency services"
+    },
+    {
+        "code": "998238",
+        "description": "Libraries, archives, museums and other cultural services"
+    },
+    {
+        "code": "998239",
+        "description": "Other media and entertainment services"
+    },
+    {
+        "code": "998311",
+        "description": "Telecommunications services (fixed line)"
+    },
+    {
+        "code": "998312",
+        "description": "Mobile telecommunications services"
+    },
+    {
+        "code": "998313",
+        "description": "Internet access services"
+    },
+    {
+        "code": "998314",
+        "description": "Satellite telecommunications services"
+    },
+    {
+        "code": "998315",
+        "description": "Cable and other pay television services"
+    },
+    {
+        "code": "998319",
+        "description": "Other telecommunications services"
+    },
+    {
+        "code": "998411",
+        "description": "Repair of computers and peripheral equipment"
+    },
+    {
+        "code": "998412",
+        "description": "Repair of communication equipment"
+    },
+    {
+        "code": "998413",
+        "description": "Repair of consumer electronics"
+    },
+    {
+        "code": "998414",
+        "description": "Repair of household appliances"
+    },
+    {
+        "code": "998415",
+        "description": "Repair of footwear and leather goods"
+    },
+    {
+        "code": "998416",
+        "description": "Repair of furniture and home furnishings"
+    },
+    {
+        "code": "998417",
+        "description": "Repair of clothing and textile articles"
+    },
+    {
+        "code": "998418",
+        "description": "Repair of bicycles and other personal transport equipment"
+    },
+    {
+        "code": "998419",
+        "description": "Other repair services not elsewhere classified"
+    },
+    {
+        "code": "998511",
+        "description": "Hairdressing and barber services"
+    },
+    {
+        "code": "998512",
+        "description": "Beauty treatment services"
+    },
+    {
+        "code": "998513",
+        "description": "Spa and wellness services"
+    },
+    {
+        "code": "998514",
+        "description": "Funeral and related services"
+    },
+    {
+        "code": "998515",
+        "description": "Laundry and dry-cleaning services"
+    },
+    {
+        "code": "998516",
+        "description": "Domestic services"
+    },
+    {
+        "code": "998519",
+        "description": "Other personal services not elsewhere classified"
+    },
+    {
+        "code": "999111",
+        "description": "Services provided by courts and judicial bodies"
+    },
+    {
+        "code": "999112",
+        "description": "Services provided by legislative bodies"
+    },
+    {
+        "code": "999113",
+        "description": "Services provided by executive bodies"
+    },
+    {
+        "code": "999114",
+        "description": "Services provided by regulatory bodies"
+    },
+    {
+        "code": "999119",
+        "description": "Other government services not elsewhere classified"
+    },
+    { "code": "8471", "description": "Automatic data processing machines (computers, laptops, tablets)" },
+    { "code": "8473", "description": "Parts and accessories for computers and office machines" },
+    { "code": "8517", "description": "Telephone sets; smartphones and other mobile phones" },
+    { "code": "8523", "description": "Discs, tapes, solid-state storage devices (USB drives, SSDs, memory cards)" },
+    { "code": "8528", "description": "Monitors, projectors and television reception apparatus" },
+    { "code": "8504", "description": "Electrical transformers, static converters (UPS, inverters, chargers)" },
+    { "code": "8536", "description": "Electrical switches, relays, fuses, plugs, sockets" },
+    { "code": "8544", "description": "Insulated wire, cable and other insulated electric conductors" },
+    { "code": "8415", "description": "Air conditioning machines (split AC, window AC, central AC)" },
+    { "code": "8418", "description": "Refrigerators, freezers and other refrigerating equipment" },
+    { "code": "8450", "description": "Household or laundry-type washing machines" },
+    { "code": "8516", "description": "Electric water heaters, hair dryers, irons, microwave ovens" },
+    { "code": "8443", "description": "Printing machinery; printers, photocopiers, fax machines" },
+    { "code": "8525", "description": "Transmission apparatus for radio-broadcasting or television; cameras" },
+    { "code": "8518", "description": "Microphones, loudspeakers, headphones, amplifiers" },
+    { "code": "8703", "description": "Motor cars and other motor vehicles for transport of persons" },
+    { "code": "8704", "description": "Motor vehicles for the transport of goods (trucks, lorries)" },
+    { "code": "8711", "description": "Motorcycles (including mopeds) and cycles with auxiliary motor" },
+    { "code": "8714", "description": "Parts and accessories for motorcycles and bicycles" },
+    { "code": "8716", "description": "Trailers, semi-trailers and other non-mechanically propelled vehicles" },
+    { "code": "8802", "description": "Helicopters, aeroplanes, spacecraft and spacecraft launch vehicles" },
+    { "code": "9018", "description": "Medical, surgical, dental or veterinary instruments and appliances" },
+    { "code": "9021", "description": "Orthopaedic appliances; artificial body parts; hearing aids" },
+    { "code": "9403", "description": "Office furniture, household furniture and parts thereof" },
+    { "code": "9404", "description": "Mattresses, pillows, quilts, sleeping bags and similar furnishing" },
+    { "code": "9405", "description": "Lamps, lighting fittings, illuminated signs and name-plates" },
+    { "code": "9503", "description": "Toys, games and sports requisites; parts and accessories thereof" },
+    { "code": "9504", "description": "Video game consoles; articles for funfair, table or parlour games" },
+    { "code": "4901", "description": "Printed books, brochures, leaflets and similar printed matter" },
+    { "code": "4902", "description": "Newspapers, journals and periodicals, whether or not illustrated" },
+    { "code": "4907", "description": "Unused postage, revenue or similar stamps; cheque forms; banknotes" },
+    { "code": "4911", "description": "Other printed matter, including printed pictures and photographs" },
+    { "code": "3004", "description": "Medicaments (pharmaceutical products) for retail sale" },
+    { "code": "3005", "description": "Wadding, gauze, bandages and similar articles for medical use" },
+    { "code": "3006", "description": "Pharmaceutical goods (sterile surgical catgut, dental cements)" },
+    { "code": "3301", "description": "Essential oils; resinoids; extracted oleoresins; perfumes" },
+    { "code": "3302", "description": "Mixtures of odoriferous substances used in food, drink or industry" },
+    { "code": "3401", "description": "Soap; organic surface-active products for use as soap; skin care" },
+    { "code": "3402", "description": "Organic surface-active agents; washing preparations; cleaning preparations" },
+    { "code": "3304", "description": "Beauty or make-up preparations; skin-care preparations; sunscreen" },
+    { "code": "3305", "description": "Preparations for use on the hair (shampoos, conditioners, hair dyes)" },
+    { "code": "3306", "description": "Preparations for oral or dental hygiene (toothpaste, mouthwash)" },
+    { "code": "3307", "description": "Pre-shave, shaving or after-shave preparations; deodorants; bath preparations" },
+    { "code": "6201", "description": "Men's or boys' overcoats, jackets, blazers, trousers, shirts (not knitted)" },
+    { "code": "6204", "description": "Women's or girls' suits, jackets, dresses, skirts, trousers (not knitted)" },
+    { "code": "6401", "description": "Waterproof footwear with outer soles and uppers of rubber or plastics" },
+    { "code": "6403", "description": "Footwear with outer soles of rubber, plastics, leather or composition leather" },
+    { "code": "6404", "description": "Footwear with outer soles of rubber or plastics and uppers of textile materials" },
+    { "code": "7113", "description": "Articles of jewellery and parts thereof, of precious metal or metal clad" },
+    { "code": "7114", "description": "Articles of goldsmiths' or silversmiths' wares and parts thereof" },
+    { "code": "7116", "description": "Articles of natural or cultured pearls, precious or semi-precious stones" },
+    { "code": "1006", "description": "Rice (husked, milled, semi-milled, broken)" },
+    { "code": "1001", "description": "Wheat and meslin" },
+    { "code": "1101", "description": "Wheat or meslin flour" },
+    { "code": "1102", "description": "Cereal flours other than wheat or meslin (maize, rye, barley, oat)" },
+    { "code": "1701", "description": "Cane or beet sugar and chemically pure sucrose, in solid form" },
+    { "code": "1901", "description": "Malt extract; food preparations of flour, groats, meal, starch or malt extract" },
+    { "code": "2106", "description": "Food preparations not elsewhere specified or included" },
+    { "code": "2201", "description": "Waters, including natural or artificial mineral waters and aerated waters" },
+    { "code": "2202", "description": "Waters, including mineral waters and aerated waters, containing added sugar" },
+    { "code": "2203", "description": "Beer made from malt" },
+    { "code": "2204", "description": "Wine of fresh grapes, including fortified wines" },
+    { "code": "2207", "description": "Undenatured ethyl alcohol of an alcoholic strength by volume of 80% vol or higher" },
+    { "code": "2208", "description": "Undenatured ethyl alcohol; spirits, liqueurs and other spirituous beverages" },
+    { "code": "2401", "description": "Unmanufactured tobacco; tobacco refuse" },
+    { "code": "2402", "description": "Cigars, cheroots, cigarillos and cigarettes, of tobacco or of tobacco substitutes" },
+    { "code": "2710", "description": "Petroleum oils and oils obtained from bituminous minerals (petrol, diesel, kerosene)" },
+    { "code": "2711", "description": "Petroleum gas and other gaseous hydrocarbons (LPG, natural gas, propane, butane)" },
+    { "code": "2716", "description": "Electrical energy" },
+    { "code": "3901", "description": "Polymers of ethylene, in primary forms (HDPE, LDPE, LLDPE)" },
+    { "code": "3902", "description": "Polymers of propylene or of other olefins, in primary forms (PP)" },
+    { "code": "3920", "description": "Other plates, sheets, film, foil and strip of plastics, non-cellular" },
+    { "code": "3923", "description": "Articles for the conveyance or packing of goods, of plastics (bags, boxes, crates)" },
+    { "code": "4011", "description": "New pneumatic tyres, of rubber" },
+    { "code": "4016", "description": "Other articles of vulcanised rubber (gaskets, seals, rubber bands)" },
+    { "code": "7208", "description": "Flat-rolled products of iron or non-alloy steel, hot-rolled, in coils" },
+    { "code": "7210", "description": "Flat-rolled products of iron or non-alloy steel, clad, plated or coated" },
+    { "code": "7213", "description": "Bars and rods, hot-rolled, in irregularly wound coils, of iron or non-alloy steel" },
+    { "code": "7214", "description": "Other bars and rods of iron or non-alloy steel, not further worked than forged" },
+    { "code": "7216", "description": "Angles, shapes and sections of iron or non-alloy steel" },
+    { "code": "7217", "description": "Wire of iron or non-alloy steel" },
+    { "code": "7308", "description": "Structures and parts of structures of iron or steel (bridges, towers, columns)" },
+    { "code": "7312", "description": "Stranded wire, ropes, cables, plaited bands, slings and the like, of iron or steel" },
+    { "code": "7601", "description": "Unwrought aluminium" },
+    { "code": "7604", "description": "Aluminium bars, rods and profiles" },
+    { "code": "7606", "description": "Aluminium plates, sheets and strip, of a thickness exceeding 0.2 mm" },
+    { "code": "7608", "description": "Aluminium tubes and pipes" },
+    { "code": "2501", "description": "Salt; sulphur; earths and stone; plastering materials, lime and cement" },
+    { "code": "2523", "description": "Portland cement, aluminous cement, slag cement, supersulphate cement" },
+    { "code": "6810", "description": "Articles of cement, concrete or artificial stone" },
+    { "code": "6901", "description": "Bricks, blocks, tiles and other ceramic construction goods" },
+    { "code": "6902", "description": "Refractory bricks, blocks, tiles and similar refractory ceramic constructional goods" },
+    { "code": "7002", "description": "Glass in balls, rods or tubes, unworked" },
+    { "code": "7005", "description": "Float glass and surface ground or polished glass, in sheets" },
+    { "code": "7007", "description": "Safety glass, consisting of toughened (tempered) or laminated glass" },
+    { "code": "7010", "description": "Carboys, bottles, flasks, jars, pots, phials, ampoules and other containers, of glass" }
+]

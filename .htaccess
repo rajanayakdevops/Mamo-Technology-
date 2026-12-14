@@ -1,0 +1,33 @@
+# ─────────────────────────────────────────────
+# 🚀 Passenger (Node.js app for /api only)
+# ─────────────────────────────────────────────
+PassengerAppRoot /home/u705058080/domains/smartbillingdesk.com/nodejs
+PassengerAppType node
+PassengerNodejs /opt/alt/alt-nodejs22/root/bin/node
+PassengerStartupFile server.js
+PassengerBaseURI /
+PassengerRestartDir /home/u705058080/domains/smartbillingdesk.com/nodejs/tmp
+SetEnv NODE_OPTIONS "--require /home/u705058080/domains/smartbillingdesk.com/public_html/.builds/config/preload-timestamp.js"
+SetEnv LSNODE_CONSOLE_LOG console.log
+
+# Block internal folder
+RewriteEngine On
+RewriteRule ^\.builds - [F,L]
+
+# ─────────────────────────────────────────────
+# 🔌 Route /api requests to Node.js backend
+# ─────────────────────────────────────────────
+# If request starts with /api, let Passenger handle it
+RewriteCond %{REQUEST_URI} ^/api/
+RewriteRule ^(.*)$ /$1 [L,QSA]
+
+# ─────────────────────────────────────────────
+# 🌐 React SPA Routing (for all other routes)
+# ─────────────────────────────────────────────
+# If request is NOT a real file or folder
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+# AND it's NOT an API request
+RewriteCond %{REQUEST_URI} !^/api/
+# Send all frontend routes to React
+RewriteRule ^ index.html [L]
