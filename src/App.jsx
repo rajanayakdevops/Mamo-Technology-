@@ -3080,6 +3080,7 @@ export default function App() {
         window.history.replaceState({}, "", "/reset-password");
         return;
       }
+      
 
       if (event === "SIGNED_IN") {
         // Block auto-login if we're in password recovery flow or on reset-password page
