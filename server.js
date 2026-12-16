@@ -267,6 +267,7 @@ import expenseDashboardRoutes from "./backend/routes/expenseDashboard.js";
 import expenseReportsRoutes from "./backend/routes/expenseReports.js";
 import notificationsRoutes from "./backend/routes/notifications.js";
 import einvoiceRoutes from "./backend/routes/einvoice.js"; // UAE eInvoicing (ASP adapter layer)
+import indiaEinvoiceRoutes from "./backend/routes/indiaEinvoice.js"; // India GST e-Invoice (GSP)
 import { errorHandler, notFoundHandler } from "./backend/middleware/errorHandler.js";
 
 // ── GST Verification API (India) ─────────────────────────────────
@@ -455,6 +456,7 @@ app.use("/api/rest/v1/customers", customersRoutes);
 // UAE eInvoicing — mounted before the Google Drive router (which applies requireAuth to all of /api)
 // so ASP webhooks can reach /webhook/:provider; every other einvoice route still uses requireAuth.
 app.use("/api/rest/v1/einvoice", einvoiceRoutes);
+app.use("/api/india-einvoice", indiaEinvoiceRoutes);
 app.use("/api", googleDriveRoutes);  // Google Drive routes include /api/auth/google paths
 app.use("/api/rest/v1/invoices", invoicesRoutes);
 app.use("/api/rest/v1/invoice-shares", invoiceSharesRoutes);

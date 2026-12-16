@@ -422,6 +422,30 @@ export default function InvoicePreview({ invoice, companyProfile, invoiceRef, ba
                 </tr>
               </tbody></table>
 
+              {/* ── INDIA GST E-INVOICE IRN BLOCK ── */}
+              {invoice.eInvoice?.irn && invoice.eInvoice?.status !== "Cancelled" && (
+                <table style={{ ...S.tbl, borderTop: "none" }}><tbody>
+                  <tr>
+                    <td style={{ ...S.td, padding: "8px 12px", fontSize: 10, verticalAlign: "middle" }}>
+                      <div style={{ fontWeight: 700, fontSize: 10, marginBottom: 4, color: "#1e293b" }}>GST E-Invoice Details</div>
+                      <div><b>IRN: </b><span style={{ fontFamily: "monospace", fontSize: 9, wordBreak: "break-all" }}>{invoice.eInvoice.irn}</span></div>
+                      {invoice.eInvoice.ackNo && <div style={{ marginTop: 2 }}><b>Ack No: </b>{invoice.eInvoice.ackNo}</div>}
+                      {invoice.eInvoice.ackDt && <div style={{ marginTop: 2 }}><b>Ack Date: </b>{invoice.eInvoice.ackDt}</div>}
+                    </td>
+                    {invoice.eInvoice.signedQrCode && (
+                      <td style={{ ...S.td, width: 90, textAlign: "center", verticalAlign: "middle" }}>
+                        <img
+                          src={`data:image/png;base64,${invoice.eInvoice.signedQrCode}`}
+                          alt="GST e-Invoice QR"
+                          style={{ width: 80, height: 80, objectFit: "contain" }}
+                        />
+                        <div style={{ fontSize: 8, color: "#666", marginTop: 2 }}>Govt. Signed QR</div>
+                      </td>
+                    )}
+                  </tr>
+                </tbody></table>
+              )}
+
               {/* ── DECLARATION, PAYMENT DETAILS & NOTES ── */}
               {(invoice.declaration || payment.details || payment.notes) && (
                 <table style={{ ...S.tbl, borderTop: "none" }}><tbody>
