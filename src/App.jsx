@@ -1736,6 +1736,18 @@ function FYNewFYPopupWrapper({ companyId, onNavigate }) {
 }
 
 function InvoiceStudio({ authUser, onLogout }) {
+  const [authToken, setAuthToken] = useState(null);
+
+  // Keep authToken fresh — refresh on mount and whenever session changes
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setAuthToken(session?.access_token || null);
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+      setAuthToken(session?.access_token || null);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
   const isAdmin = authUser?.email === import.meta.env.VITE_ADMIN_EMAIL;
   
   // Admin users start on admin page and can only access admin page
@@ -2635,6 +2647,11 @@ function InvoiceStudio({ authUser, onLogout }) {
                 customers={customers}
                 bankAccounts={bankAccounts}
                 drafts={drafts}
+                authToken={authToken}
+                onInvoiceUpdated={(updated) => {
+                  setCurrentInvoice(updated);
+                  setDrafts(prev => prev.map(d => d.id === updated.id ? updated : d));
+                }}
                 onServiceChange={(service) => {
                   const newNumber = generateInvoiceNumber(service, drafts, activeFYRef.current);
                   setCurrentInvoice((prev) => ({ ...prev, serviceId: service?.id || null, serviceName: service?.name || null, invoiceNumber: newNumber }));

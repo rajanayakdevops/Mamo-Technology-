@@ -7,6 +7,7 @@ import { determineTaxType, validatePONumber } from "../utils/gst";
 import COUNTRY_LIST from "../data/countryCodes.json";
 import { supabase } from "../utils/supabaseClient";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
+import IndiaEInvoicePanel from "./country/IndiaEInvoicePanel";
 
 // ── Customer search/select dropdown ─────────────────────────────
 function CustomerSelector({ customers = [], onSelect }) {
@@ -330,7 +331,8 @@ function InvoiceItemRow({ invoice, item, index, onItemChange, onRemoveItem }) {
 export default function InvoiceEditor({
   invoice, companyProfile = {}, services = [], customers = [], bankAccounts = [],
   onServiceChange, onInvoiceChange, onBuyerChange, onConsigneeChange,
-  onItemChange, onAddItem, onRemoveItem
+  onItemChange, onAddItem, onRemoveItem,
+  authToken, onInvoiceUpdated,
 }) {
   const [poError, setPoError] = useState("");
   const [poAmountWarn, setPoAmountWarn] = useState(false);
@@ -1072,6 +1074,15 @@ export default function InvoiceEditor({
           </button>
         </div>
       </div>
+
+      {/* ── INDIA GST E-INVOICE (IRN) ── */}
+      {invoice.invoiceSubtype === "gst" && invoice.buyer?.taxId?.length === 15 && authToken && (
+        <IndiaEInvoicePanel
+          invoice={invoice}
+          authToken={authToken}
+          onUpdated={onInvoiceUpdated}
+        />
+      )}
     </section>
   );
 }

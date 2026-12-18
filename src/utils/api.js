@@ -16,15 +16,18 @@ async function getUserId() {
   if (_cachedUserId) return _cachedUserId;
   // Deduplicate concurrent calls — only one getSession() in flight at a time
   if (!_sessionPromise) {
-    _sessionPromise = supabase.auth.getSession().then(({ data: { session } }) => {
-      _sessionPromise = null;
-      if (!session) throw new Error("Not authenticated");
-      _cachedUserId = session.user.id;
-      return _cachedUserId;
-    }).catch(err => {
-      _sessionPromise = null;
-      throw err;
-    });
+    _sessionPromise = supabase.auth
+      .getSession()
+      .then(({ data: { session } }) => {
+        _sessionPromise = null;
+        if (!session) throw new Error("Not authenticated");
+        _cachedUserId = session.user.id;
+        return _cachedUserId;
+      })
+      .catch((err) => {
+        _sessionPromise = null;
+        throw err;
+      });
   }
   return _sessionPromise;
 }
@@ -33,6 +36,11 @@ async function getUserId() {
 export function clearUserIdCache() {
   _cachedUserId = null;
   _sessionPromise = null;
+}
+
+/** Prime the cache from an already-resolved session (avoids a redundant getSession() call). */
+export function primeUserIdCache(userId) {
+  if (userId) _cachedUserId = userId;
 }
 
 // ════════════════════════════════════════════
@@ -57,7 +65,10 @@ export async function saveCompanyProfile(profileData) {
   const userId = await getUserId();
   const { error } = await supabase
     .from("company_profiles")
-    .upsert({ user_id: userId, profile_data: profileData }, { onConflict: "user_id" });
+    .upsert(
+      { user_id: userId, profile_data: profileData },
+      { onConflict: "user_id" },
+    );
 
   if (error) throw new Error(error.message);
 }
@@ -93,7 +104,7 @@ export async function saveAllCompanyProfiles(profilesList) {
     .from("user_settings")
     .upsert(
       { user_id: userId, key: "company_profiles_list", value: profilesList },
-      { onConflict: "user_id,key" }
+      { onConflict: "user_id,key" },
     );
   if (error) throw new Error(error.message);
 }
@@ -117,7 +128,10 @@ function scopeToCompany(query, companyId, includeLegacy = true) {
     : query.eq("company_id", companyId);
 }
 
-export async function fetchInvoices(companyId = null, { includeLegacy = true } = {}) {
+export async function fetchInvoices(
+  companyId = null,
+  { includeLegacy = true } = {},
+) {
   const userId = await getUserId();
   let query = supabase
     .from("invoices")
@@ -133,7 +147,8 @@ export async function fetchInvoices(companyId = null, { includeLegacy = true } =
   return (data || []).map((row) => ({
     ...row.invoice_data,
     _rowId: row.id,
-    financial_year_id: row.financial_year_id ?? row.invoice_data?.financial_year_id ?? null,
+    financial_year_id:
+      row.financial_year_id ?? row.invoice_data?.financial_year_id ?? null,
   }));
 }
 
@@ -147,7 +162,8 @@ export async function saveInvoice(invoice, companyId = null) {
     saved_at: invoice.savedAt || new Date().toISOString(),
   };
   if (companyId) row.company_id = companyId;
-  if (invoice.financial_year_id) row.financial_year_id = invoice.financial_year_id;
+  if (invoice.financial_year_id)
+    row.financial_year_id = invoice.financial_year_id;
 
   const { error } = await supabase
     .from("invoices")
@@ -176,7 +192,7 @@ export async function deleteInvoice(invoiceId) {
 export async function fetchServices(companyId) {
   if (!companyId) return [];
   const profiles = await fetchAllCompanyProfiles();
-  const profile = (profiles || []).find(p => p.id === companyId);
+  const profile = (profiles || []).find((p) => p.id === companyId);
   return profile?.profile_data?.services ?? [];
 }
 
@@ -184,8 +200,10 @@ export async function fetchServices(companyId) {
 export async function saveServices(services, companyId) {
   if (!companyId) throw new Error("companyId required");
   const profiles = await fetchAllCompanyProfiles();
-  const updated = (profiles || []).map(p =>
-    p.id === companyId ? { ...p, profile_data: { ...p.profile_data, services } } : p
+  const updated = (profiles || []).map((p) =>
+    p.id === companyId
+      ? { ...p, profile_data: { ...p.profile_data, services } }
+      : p,
   );
   await saveAllCompanyProfiles(updated);
 }
@@ -198,7 +216,7 @@ export async function saveServices(services, companyId) {
 export async function fetchEmailTemplates(companyId) {
   if (!companyId) return [];
   const profiles = await fetchAllCompanyProfiles();
-  const profile = (profiles || []).find(p => p.id === companyId);
+  const profile = (profiles || []).find((p) => p.id === companyId);
   return profile?.profile_data?.emailTemplates ?? [];
 }
 
@@ -206,8 +224,10 @@ export async function fetchEmailTemplates(companyId) {
 export async function saveEmailTemplates(templates, companyId) {
   if (!companyId) throw new Error("companyId required");
   const profiles = await fetchAllCompanyProfiles();
-  const updated = (profiles || []).map(p =>
-    p.id === companyId ? { ...p, profile_data: { ...p.profile_data, emailTemplates: templates } } : p
+  const updated = (profiles || []).map((p) =>
+    p.id === companyId
+      ? { ...p, profile_data: { ...p.profile_data, emailTemplates: templates } }
+      : p,
   );
   await saveAllCompanyProfiles(updated);
 }
@@ -220,7 +240,7 @@ export async function saveEmailTemplates(templates, companyId) {
 export async function fetchBankAccounts(companyId) {
   if (!companyId) return [];
   const profiles = await fetchAllCompanyProfiles();
-  const profile = (profiles || []).find(p => p.id === companyId);
+  const profile = (profiles || []).find((p) => p.id === companyId);
   return profile?.profile_data?.bankAccounts ?? [];
 }
 
@@ -228,8 +248,10 @@ export async function fetchBankAccounts(companyId) {
 export async function saveBankAccounts(accounts, companyId) {
   if (!companyId) throw new Error("companyId required");
   const profiles = await fetchAllCompanyProfiles();
-  const updated = (profiles || []).map(p =>
-    p.id === companyId ? { ...p, profile_data: { ...p.profile_data, bankAccounts: accounts } } : p
+  const updated = (profiles || []).map((p) =>
+    p.id === companyId
+      ? { ...p, profile_data: { ...p.profile_data, bankAccounts: accounts } }
+      : p,
   );
   await saveAllCompanyProfiles(updated);
 }
@@ -239,12 +261,13 @@ export async function saveBankAccounts(accounts, companyId) {
  * Avoids a redundant fetchAllCompanyProfiles() call when the caller already has the list.
  */
 export function extractCompanySettings(profiles, companyId) {
-  if (!companyId || !profiles) return { services: [], emailTemplates: [], bankAccounts: [] };
-  const profile = profiles.find(p => p.id === companyId);
+  if (!companyId || !profiles)
+    return { services: [], emailTemplates: [], bankAccounts: [] };
+  const profile = profiles.find((p) => p.id === companyId);
   return {
-    services:       profile?.profile_data?.services       ?? [],
+    services: profile?.profile_data?.services ?? [],
     emailTemplates: profile?.profile_data?.emailTemplates ?? [],
-    bankAccounts:   profile?.profile_data?.bankAccounts   ?? [],
+    bankAccounts: profile?.profile_data?.bankAccounts ?? [],
   };
 }
 
@@ -255,11 +278,11 @@ export function extractCompanySettings(profiles, companyId) {
 export async function fetchCompanySettings(companyId) {
   if (!companyId) return { services: [], emailTemplates: [], bankAccounts: [] };
   const profiles = await fetchAllCompanyProfiles();
-  const profile = (profiles || []).find(p => p.id === companyId);
+  const profile = (profiles || []).find((p) => p.id === companyId);
   return {
-    services:       profile?.profile_data?.services       ?? [],
+    services: profile?.profile_data?.services ?? [],
     emailTemplates: profile?.profile_data?.emailTemplates ?? [],
-    bankAccounts:   profile?.profile_data?.bankAccounts   ?? [],
+    bankAccounts: profile?.profile_data?.bankAccounts ?? [],
   };
 }
 
@@ -270,45 +293,71 @@ export async function fetchCompanySettings(companyId) {
 // ════════════════════════════════════════════
 export async function migrateGlobalSettingsToFirstProfile() {
   // Fast path: already migrated — skip all DB queries
-  try { if (localStorage.getItem("migration_v1_done") === "1") return; } catch {}
+  try {
+    if (localStorage.getItem("migration_v1_done") === "1") return;
+  } catch {}
 
   const userId = await getUserId();
 
   // Read all three old global keys in parallel
   const [svcsRow, tmplRow, bankRow] = await Promise.all([
-    supabase.from("user_settings").select("value").eq("user_id", userId).eq("key", "services").maybeSingle(),
-    supabase.from("user_settings").select("value").eq("user_id", userId).eq("key", "email_templates").maybeSingle(),
-    supabase.from("user_settings").select("value").eq("user_id", userId).eq("key", "bank_accounts").maybeSingle(),
+    supabase
+      .from("user_settings")
+      .select("value")
+      .eq("user_id", userId)
+      .eq("key", "services")
+      .maybeSingle(),
+    supabase
+      .from("user_settings")
+      .select("value")
+      .eq("user_id", userId)
+      .eq("key", "email_templates")
+      .maybeSingle(),
+    supabase
+      .from("user_settings")
+      .select("value")
+      .eq("user_id", userId)
+      .eq("key", "bank_accounts")
+      .maybeSingle(),
   ]);
 
-  const oldServices  = svcsRow.data?.value;
+  const oldServices = svcsRow.data?.value;
   const oldTemplates = tmplRow.data?.value;
   const oldBankAccts = bankRow.data?.value;
 
   // Nothing to migrate — mark done and return
-  const hasOldData = (oldServices?.length > 0) || (oldTemplates?.length > 0) || (oldBankAccts?.length > 0);
+  const hasOldData =
+    oldServices?.length > 0 ||
+    oldTemplates?.length > 0 ||
+    oldBankAccts?.length > 0;
   if (!hasOldData) {
-    try { localStorage.setItem("migration_v1_done", "1"); } catch {}
+    try {
+      localStorage.setItem("migration_v1_done", "1");
+    } catch {}
     return;
   }
 
   // Load current profiles
   const profiles = await fetchAllCompanyProfiles();
   if (!profiles || profiles.length === 0) {
-    try { localStorage.setItem("migration_v1_done", "1"); } catch {}
+    try {
+      localStorage.setItem("migration_v1_done", "1");
+    } catch {}
     return;
   }
 
   // Merge into the first profile only if it doesn't already have the data
   const first = profiles[0];
   const alreadyMigrated =
-    (first.profile_data?.services?.length > 0) ||
-    (first.profile_data?.emailTemplates?.length > 0) ||
-    (first.profile_data?.bankAccounts?.length > 0);
+    first.profile_data?.services?.length > 0 ||
+    first.profile_data?.emailTemplates?.length > 0 ||
+    first.profile_data?.bankAccounts?.length > 0;
 
   if (alreadyMigrated) {
     await cleanupOldGlobalKeys(userId);
-    try { localStorage.setItem("migration_v1_done", "1"); } catch {}
+    try {
+      localStorage.setItem("migration_v1_done", "1");
+    } catch {}
     return;
   }
 
@@ -319,24 +368,38 @@ export async function migrateGlobalSettingsToFirstProfile() {
       ...p,
       profile_data: {
         ...p.profile_data,
-        ...(oldServices?.length  > 0 ? { services: oldServices }           : {}),
-        ...(oldTemplates?.length > 0 ? { emailTemplates: oldTemplates }    : {}),
-        ...(oldBankAccts?.length > 0 ? { bankAccounts: oldBankAccts }      : {}),
+        ...(oldServices?.length > 0 ? { services: oldServices } : {}),
+        ...(oldTemplates?.length > 0 ? { emailTemplates: oldTemplates } : {}),
+        ...(oldBankAccts?.length > 0 ? { bankAccounts: oldBankAccts } : {}),
       },
     };
   });
 
   await saveAllCompanyProfiles(merged);
   await cleanupOldGlobalKeys(userId);
-  try { localStorage.setItem("migration_v1_done", "1"); } catch {}
+  try {
+    localStorage.setItem("migration_v1_done", "1");
+  } catch {}
 }
 
 async function cleanupOldGlobalKeys(userId) {
   // Delete the old global keys so they don't interfere on future loads
   await Promise.all([
-    supabase.from("user_settings").delete().eq("user_id", userId).eq("key", "services"),
-    supabase.from("user_settings").delete().eq("user_id", userId).eq("key", "email_templates"),
-    supabase.from("user_settings").delete().eq("user_id", userId).eq("key", "bank_accounts"),
+    supabase
+      .from("user_settings")
+      .delete()
+      .eq("user_id", userId)
+      .eq("key", "services"),
+    supabase
+      .from("user_settings")
+      .delete()
+      .eq("user_id", userId)
+      .eq("key", "email_templates"),
+    supabase
+      .from("user_settings")
+      .delete()
+      .eq("user_id", userId)
+      .eq("key", "bank_accounts"),
   ]);
 }
 
@@ -378,7 +441,10 @@ export async function uploadInvoiceForShare(blob, invoiceNumber) {
 
 /** Fetch all customers for the current user, optionally scoped to a company.
  *  Includes rows where company_id IS NULL (pre-migration data) so existing data is never hidden. */
-export async function fetchCustomers(companyId = null, { includeLegacy = true } = {}) {
+export async function fetchCustomers(
+  companyId = null,
+  { includeLegacy = true } = {},
+) {
   const userId = await getUserId();
   let query = supabase
     .from("customers")
@@ -444,7 +510,10 @@ export async function deleteCustomer(id) {
  * Fetch all projects for the current user, optionally scoped to a company.
  * Returns array of project_data objects with _rowId attached.
  */
-export async function fetchProjects(companyId = null, { includeLegacy = true } = {}) {
+export async function fetchProjects(
+  companyId = null,
+  { includeLegacy = true } = {},
+) {
   const userId = await getUserId();
   let query = supabase
     .from("projects")
@@ -457,13 +526,23 @@ export async function fetchProjects(companyId = null, { includeLegacy = true } =
   const { data, error } = await query;
   // 404 means the table doesn't exist yet (migration not run) — return empty gracefully
   if (error) {
-    if (error.code === "42P01" || error.message?.includes("404") || error.message?.includes("does not exist")) {
-      console.warn("projects table not found — run migration_projects.sql in Supabase.");
+    if (
+      error.code === "42P01" ||
+      error.message?.includes("404") ||
+      error.message?.includes("does not exist")
+    ) {
+      console.warn(
+        "projects table not found — run migration_projects.sql in Supabase.",
+      );
       return [];
     }
     throw new Error(error.message);
   }
-  return (data || []).map((row) => ({ ...row.project_data, _rowId: row.id, id: row.id }));
+  return (data || []).map((row) => ({
+    ...row.project_data,
+    _rowId: row.id,
+    id: row.id,
+  }));
 }
 
 /**
@@ -485,7 +564,9 @@ export async function saveProject(project, companyId = null) {
 
   if (error) {
     if (error.code === "42P01" || error.message?.includes("does not exist")) {
-      console.warn("projects table not found — run migration_projects.sql in Supabase.");
+      console.warn(
+        "projects table not found — run migration_projects.sql in Supabase.",
+      );
       return;
     }
     throw new Error(error.message);
@@ -504,7 +585,8 @@ export async function deleteProject(projectId) {
     .eq("user_id", userId);
 
   if (error) {
-    if (error.code === "42P01" || error.message?.includes("does not exist")) return;
+    if (error.code === "42P01" || error.message?.includes("does not exist"))
+      return;
     throw new Error(error.message);
   }
 }
