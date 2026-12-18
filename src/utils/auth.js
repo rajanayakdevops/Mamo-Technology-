@@ -3,7 +3,7 @@
 // Replaces the old localStorage-based JWT auth
 // ─────────────────────────────────────────────
 import { supabase } from "./supabaseClient";
-import { clearUserIdCache } from "./api";
+import { clearUserIdCache, primeUserIdCache } from "./api";
 
 /**
  * Register a new user with Supabase Auth.
@@ -51,6 +51,8 @@ export async function loginUser({ email, password }) {
 export async function getAuthenticatedUser() {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) return null;
+
+  primeUserIdCache(session.user.id);
 
   return {
     id: session.user.id,

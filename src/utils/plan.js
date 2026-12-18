@@ -10,7 +10,6 @@
 //   updated_at   TIMESTAMPTZ
 // ─────────────────────────────────────────────
 import { supabase } from "./supabaseClient";
-import { supabaseAdmin } from "./supabaseAdmin";
 
 async function getUserId() {
   const { data: { session } } = await supabase.auth.getSession();
@@ -54,7 +53,7 @@ export async function fetchUserPlan() {
   const userId = await getUserId();
 
   // Use admin client to bypass RLS (read is still scoped to current user's ID)
-  const { data, error } = await supabaseAdmin
+  const { data, error } = await supabase
     .from("user_plans")
     .select("*")
     .eq("user_id", userId)
@@ -74,7 +73,7 @@ export async function fetchUserPlan() {
 
 /** Internal: write a planRecord to the `user_plans` table via admin client (bypasses RLS). */
 async function _saveToUserPlansTable(userId, planRecord) {
-  const { error } = await supabaseAdmin
+  const { error } = await supabase
     .from("user_plans")
     .upsert(
       {
