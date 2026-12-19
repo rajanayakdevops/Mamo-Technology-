@@ -16,6 +16,12 @@ import CompanyProfileCard from "./components/CompanyProfileCard";
 import ServicesCard from "./components/ServicesCard";
 import InvoiceEditor from "./components/InvoiceEditor";
 import InvoicePreview from "./components/InvoicePreview";
+import TemplatePlaceholder from "./components/InvoiceTemplates/TemplatePlaceholder";
+import MinimalInvoice from "./components/InvoiceTemplates/MinimalInvoice";
+import CorporateInvoice from "./components/InvoiceTemplates/CorporateInvoice";
+import RetailInvoice from "./components/InvoiceTemplates/RetailInvoice";
+import ContractorInvoice from "./components/InvoiceTemplates/ContractorInvoice";
+import ExportInvoice from "./components/InvoiceTemplates/ExportInvoice";
 import LoginPage from "./components/LoginPage";
 import RegisterPage from "./components/RegisterPage";
 import EmailTemplatesCard from "./components/EmailTemplatesCard";
@@ -1540,9 +1546,19 @@ function InvoicesPage({ drafts, services, creditNotes, searchValue, onSearchChan
   );
 }
 
+const INVOICE_TEMPLATE_OPTIONS = [
+  { id: "classic",    label: "Classic GST Invoice" },
+  { id: "minimal",    label: "Modern Minimal Invoice" },
+  { id: "corporate",  label: "Corporate Professional Invoice" },
+  { id: "retail",     label: "Retail / Compact GST Invoice" },
+  { id: "contractor", label: "Contractor / Project Invoice" },
+  { id: "export",     label: "Export / International Invoice" },
+];
+
 function CreateInvoicePage({ invoice, companyProfile, invoiceRef, onSave, onBack, onCopy, onMenuToggle, bankAccounts, children }) {
   const previewRef = useRef(null);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
+  const [selectedTemplate, setSelectedTemplate] = useState("classic");
 
   useEffect(() => {
     const previewEl = previewRef.current;
@@ -1581,8 +1597,26 @@ function CreateInvoicePage({ invoice, companyProfile, invoiceRef, onSave, onBack
         <div className="workspace-stack">
           <div className="workspace-column">{children}</div>
           <div className="workspace-preview-card workspace-preview-bottom" ref={previewRef}>
-            <div className="workspace-card-header"><h2>Live Preview</h2></div>
-            <div className="preview-frame"><InvoicePreview invoice={invoice} companyProfile={companyProfile} invoiceRef={invoiceRef} bankAccounts={bankAccounts} /></div>
+            <div className="workspace-card-header" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <h2>Live Preview</h2>
+              <select
+                value={selectedTemplate}
+                onChange={e => setSelectedTemplate(e.target.value)}
+                style={{ fontSize: 13, padding: "4px 8px", borderRadius: 6, border: "1px solid var(--border)", background: "var(--surface)", color: "var(--text)" }}
+              >
+                {INVOICE_TEMPLATE_OPTIONS.map(t => (
+                  <option key={t.id} value={t.id}>{t.label}</option>
+                ))}
+              </select>
+            </div>
+            <div className="preview-frame">
+              {selectedTemplate === "classic" && <InvoicePreview invoice={invoice} companyProfile={companyProfile} invoiceRef={invoiceRef} bankAccounts={bankAccounts} />}
+              {selectedTemplate === "minimal" && <MinimalInvoice invoice={invoice} companyProfile={companyProfile} invoiceRef={invoiceRef} bankAccounts={bankAccounts} />}
+              {selectedTemplate === "corporate" && <CorporateInvoice invoice={invoice} companyProfile={companyProfile} invoiceRef={invoiceRef} bankAccounts={bankAccounts} />}
+              {selectedTemplate === "retail" && <RetailInvoice invoice={invoice} companyProfile={companyProfile} invoiceRef={invoiceRef} bankAccounts={bankAccounts} />}
+              {selectedTemplate === "contractor" && <ContractorInvoice invoice={invoice} companyProfile={companyProfile} invoiceRef={invoiceRef} bankAccounts={bankAccounts} />}
+              {selectedTemplate === "export" && <ExportInvoice invoice={invoice} companyProfile={companyProfile} invoiceRef={invoiceRef} bankAccounts={bankAccounts} />}
+            </div>
           </div>
         </div>
       </div>
