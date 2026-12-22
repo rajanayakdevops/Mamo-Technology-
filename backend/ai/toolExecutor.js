@@ -447,6 +447,38 @@ export async function executeTool(toolName, args, { userId, companyId }) {
       return { success: true, projectId, name, message: "Project created successfully." };
     }
 
+    case "prepare_delete_project": {
+      const { projectName } = args;
+      return {
+        ready: true,
+        projectName,
+        message: `Are you sure you want to delete project "${projectName}"? This cannot be undone.`,
+      };
+    }
+
+    case "confirm_delete_project": {
+      const { projectName } = args;
+
+      let q = supabase.from("projects").select("id, project_data")
+        .eq("user_id", userId);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      const row = (data || []).find(
+        (r) => (r.project_data?.name || "").toLowerCase() === (projectName || "").toLowerCase()
+      );
+      if (!row) throw new Error(`Project "${projectName}" not found.`);
+
+      const { error: deleteError } = await supabase.from("projects")
+        .delete()
+        .eq("id", row.id)
+        .eq("user_id", userId);
+      if (deleteError) throw new Error(deleteError.message);
+
+      return { success: true, projectName, message: "Project deleted successfully." };
+    }
+
     // ── ADD MILESTONE ────────────────────────────────────────────────────────
 
     case "prepare_add_milestone": {

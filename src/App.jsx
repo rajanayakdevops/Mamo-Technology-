@@ -2568,7 +2568,13 @@ function InvoiceStudio({ authUser, onLogout }) {
     if (!authUser?.id) return;
     const channel = supabase
       .channel(`projects-${activeProfileId}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "projects", filter: `user_id=eq.${authUser.id}` },
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "projects", filter: `user_id=eq.${authUser.id}` },
+        () => { fetchProjects(activeProfileId).then(setProjects).catch(() => {}); }
+      )
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "projects", filter: `user_id=eq.${authUser.id}` },
+        () => { fetchProjects(activeProfileId).then(setProjects).catch(() => {}); }
+      )
+      .on("postgres_changes", { event: "DELETE", schema: "public", table: "projects" },
         () => { fetchProjects(activeProfileId).then(setProjects).catch(() => {}); }
       )
       .subscribe();

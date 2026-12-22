@@ -231,6 +231,35 @@ export const tools = [
     },
   },
 
+  {
+    type: "function",
+    function: {
+      name: "prepare_delete_project",
+      description: "Ask for confirmation before deleting a project. Use when user asks to delete or remove an existing project. Do NOT delete yet — just confirm.",
+      parameters: {
+        type: "object",
+        properties: {
+          projectName: { type: "string", description: "Name of the project to delete" },
+        },
+        required: ["projectName"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "confirm_delete_project",
+      description: "Actually delete the project from the database after user confirms. Only call this when user explicitly says yes, confirm, ok, proceed or similar confirmation.",
+      parameters: {
+        type: "object",
+        properties: {
+          projectName: { type: "string" },
+        },
+        required: ["projectName"],
+      },
+    },
+  },
+
   // ── ADD MILESTONE ──────────────────────────────────────────────────────────
   {
     type: "function",

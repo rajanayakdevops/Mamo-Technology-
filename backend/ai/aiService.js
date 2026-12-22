@@ -23,6 +23,14 @@ function fmt(n) {
 
 function formatToolResult(toolName, r) {
   switch (toolName) {
+    case "prepare_delete_project":
+      return `Are you sure you want to delete project **"${r.projectName}"**? This action cannot be undone. Reply yes to confirm.`;
+
+    case "confirm_delete_project":
+      return r.success
+        ? `Project "${r.projectName}" has been deleted successfully.`
+        : `Failed to delete project: ${r.error || "Unknown error"}`;
+
     case "prepare_create_project": {
       const p = r.project || {};
       return `I'll create the following project:\n\n- Name: ${p.name}\n- Client: ${p.client || "Not specified"}\n- Budget: ${fmt(p.totalAmount)} ${p.currency || "INR"}\n- Start: ${p.startDate || "Not specified"}\n- End: ${p.endDate || "Not specified"}\n- Description: ${p.description || "None"}\n\nShall I go ahead and create this? Reply yes to confirm.`;
