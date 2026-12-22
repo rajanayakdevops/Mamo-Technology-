@@ -108,6 +108,7 @@ import { useToast } from "./hooks/useToast";
 import { notificationService } from "./utils/notificationService";
 import { useRealtimeDashboard } from "./hooks/useRealtimeDashboard";
 import { requestPushPermission } from "./utils/pushNotifications";
+import AIAssistant from "./components/AIAssistant";
 
 function getFinancialYear() {
   const now = new Date();
@@ -3084,6 +3085,9 @@ function InvoiceStudio({ authUser, onLogout }) {
       )}
       {/* April 1 Indian FY popup — not shown for UAE companies (their FY is configurable) */}
       {!isUAECompany && <FYNewFYPopupWrapper companyId={activeProfileId !== "default" ? activeProfileId : null} onNavigate={navigate} />}
+
+      {/* AI Assistant — floating chat widget */}
+      {!isAdmin && <AIAssistant companyId={activeProfileId !== "default" ? activeProfileId : null} />}
 
       {/* ── Toast notifications (real-time + user actions) ── */}
       <ToastContainer toasts={toast.toasts} removeToast={toast.removeToast} />

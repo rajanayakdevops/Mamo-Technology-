@@ -269,6 +269,7 @@ import notificationsRoutes from "./backend/routes/notifications.js";
 import einvoiceRoutes from "./backend/routes/einvoice.js"; // UAE eInvoicing (ASP adapter layer)
 import indiaEinvoiceRoutes from "./backend/routes/indiaEinvoice.js"; // India GST e-Invoice (GSP)
 import { errorHandler, notFoundHandler } from "./backend/middleware/errorHandler.js";
+import aiRoutes from "./backend/routes/ai.js";
 
 // ── GST Verification API (India) ─────────────────────────────────
 // Verify GSTIN details using GST API service
@@ -472,6 +473,7 @@ app.use("/api/rest/v1/expense-approvals", expenseApprovalsRoutes);
 app.use("/api/rest/v1/expense-dashboard", expenseDashboardRoutes);
 app.use("/api/rest/v1/expense-reports", expenseReportsRoutes);
 app.use("/api/rest/v1/notifications", notificationsRoutes);
+app.use("/api/ai", aiRoutes);
 
 // ── Contact form ─────────────────────────────────────────────────
 app.post("/api/contact", async (req, res) => {

@@ -1,0 +1,441 @@
+import { supabase } from "../services/supabaseService.js";
+
+// ── helpers ───────────────────────────────────────────────────────────────────
+
+function calcInvoiceTotals(inv) {
+  const items = inv.items || [];
+  let subtotal = 0;
+  items.forEach((it) => {
+    subtotal += parseFloat(it.rate || it.rateInr || 0) * parseFloat(it.quantity || 1);
+  });
+  const gstRate = parseFloat(inv.gstRate || 0) / 100;
+  const tax = subtotal * gstRate;
+  return { subtotal, tax, total: subtotal + tax, taxType: inv.taxType || "" };
+}
+
+function safeLimit(val, def = 10) {
+  const n = parseInt(val, 10);
+  return isNaN(n) || n < 1 ? def : Math.min(n, 100);
+}
+
+// ── executor ──────────────────────────────────────────────────────────────────
+
+export async function executeTool(toolName, args, { userId, companyId }) {
+  switch (toolName) {
+
+    // ── INVOICES ────────────────────────────────────────────────────────────
+
+    case "get_invoice_summary": {
+      let q = supabase.from("invoices").select("invoice_data").eq("user_id", userId);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      let totalRevenue = 0, paidAmount = 0, unpaidAmount = 0;
+      let paidCount = 0, unpaidCount = 0, partialCount = 0;
+
+      (data || []).forEach((row) => {
+        const inv = row.invoice_data || {};
+        const { total } = calcInvoiceTotals(inv);
+        totalRevenue += total;
+        const ps = inv.paymentStatus || "Unpaid";
+        if (ps === "Paid") { paidAmount += total; paidCount++; }
+        else if (ps === "Partial") { unpaidAmount += total; partialCount++; }
+        else { unpaidAmount += total; unpaidCount++; }
+      });
+
+      return {
+        totalInvoices: (data || []).length,
+        totalRevenue: Math.round(totalRevenue),
+        paidAmount: Math.round(paidAmount),
+        unpaidAmount: Math.round(unpaidAmount),
+        paidCount,
+        unpaidCount,
+        partialCount,
+      };
+    }
+
+    case "get_paid_invoices": {
+      const limit = safeLimit(args.limit, 10);
+      let q = supabase.from("invoices").select("invoice_data, saved_at")
+        .eq("user_id", userId)
+        .order("saved_at", { ascending: false })
+        .limit(200);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      const paid = (data || [])
+        .filter((r) => r.invoice_data?.paymentStatus === "Paid")
+        .slice(0, limit)
+        .map((r) => {
+          const inv = r.invoice_data || {};
+          const { total } = calcInvoiceTotals(inv);
+          return {
+            invoiceNumber: inv.invoiceNumber,
+            buyer: inv.buyer?.customerName || inv.buyer?.companyName || "—",
+            date: inv.invoiceDate,
+            amount: Math.round(total),
+            currency: inv.currency || "INR",
+          };
+        });
+
+      return { count: paid.length, invoices: paid };
+    }
+
+    case "get_pending_invoices": {
+      const limit = safeLimit(args.limit, 10);
+      let q = supabase.from("invoices").select("invoice_data, saved_at")
+        .eq("user_id", userId)
+        .order("saved_at", { ascending: false })
+        .limit(50);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      const pending = (data || [])
+        .filter((r) => ["Unpaid", "Partial", "Overdue"].includes(r.invoice_data?.paymentStatus))
+        .slice(0, limit)
+        .map((r) => {
+          const inv = r.invoice_data || {};
+          const { total } = calcInvoiceTotals(inv);
+          return {
+            invoiceNumber: inv.invoiceNumber,
+            buyer: inv.buyer?.customerName || inv.buyer?.companyName || "—",
+            date: inv.invoiceDate,
+            dueDate: inv.dueDate,
+            amount: Math.round(total),
+            currency: inv.currency || "INR",
+            status: inv.paymentStatus || "Unpaid",
+          };
+        });
+
+      return { count: pending.length, invoices: pending };
+    }
+
+    case "get_overdue_invoices": {
+      const limit = safeLimit(args.limit, 10);
+      const today = new Date().toISOString().split("T")[0];
+      let q = supabase.from("invoices").select("invoice_data, saved_at")
+        .eq("user_id", userId)
+        .order("saved_at", { ascending: false })
+        .limit(200);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      const overdue = (data || [])
+        .filter((r) => {
+          const inv = r.invoice_data || {};
+          const ps = inv.paymentStatus || "Unpaid";
+          return (ps === "Unpaid" || ps === "Partial") && inv.dueDate && inv.dueDate < today;
+        })
+        .slice(0, limit)
+        .map((r) => {
+          const inv = r.invoice_data || {};
+          const { total } = calcInvoiceTotals(inv);
+          return {
+            invoiceNumber: inv.invoiceNumber,
+            buyer: inv.buyer?.customerName || inv.buyer?.companyName || "—",
+            dueDate: inv.dueDate,
+            amount: Math.round(total),
+            currency: inv.currency || "INR",
+            status: inv.paymentStatus,
+          };
+        });
+
+      return { count: overdue.length, invoices: overdue };
+    }
+
+    case "get_recent_invoices": {
+      const limit = safeLimit(args.limit, 5);
+      let q = supabase.from("invoices").select("invoice_data, saved_at")
+        .eq("user_id", userId)
+        .order("saved_at", { ascending: false })
+        .limit(limit);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      return {
+        invoices: (data || []).map((r) => {
+          const inv = r.invoice_data || {};
+          const { total } = calcInvoiceTotals(inv);
+          return {
+            invoiceNumber: inv.invoiceNumber,
+            buyer: inv.buyer?.customerName || inv.buyer?.companyName || "—",
+            date: inv.invoiceDate,
+            amount: Math.round(total),
+            currency: inv.currency || "INR",
+            status: inv.paymentStatus || "Unpaid",
+          };
+        }),
+      };
+    }
+
+    case "get_invoices_by_customer": {
+      const name = (args.customerName || "").toLowerCase().trim();
+      let q = supabase.from("invoices").select("invoice_data, saved_at")
+        .eq("user_id", userId)
+        .order("saved_at", { ascending: false })
+        .limit(200);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      const matched = (data || []).filter((r) => {
+        const inv = r.invoice_data || {};
+        const buyer = (inv.buyer?.customerName || inv.buyer?.companyName || "").toLowerCase();
+        return buyer.includes(name);
+      }).map((r) => {
+        const inv = r.invoice_data || {};
+        const { total } = calcInvoiceTotals(inv);
+        return {
+          invoiceNumber: inv.invoiceNumber,
+          date: inv.invoiceDate,
+          amount: Math.round(total),
+          currency: inv.currency || "INR",
+          status: inv.paymentStatus || "Unpaid",
+        };
+      });
+
+      return { customer: args.customerName, count: matched.length, invoices: matched.slice(0, 20) };
+    }
+
+    case "get_revenue_by_month": {
+      let q = supabase.from("invoices").select("invoice_data, saved_at")
+        .eq("user_id", userId)
+        .order("saved_at", { ascending: false })
+        .limit(500);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      const year = args.year ? String(args.year) : null;
+      const monthly = {};
+      (data || []).forEach((r) => {
+        const inv = r.invoice_data || {};
+        const dateStr = inv.invoiceDate || r.saved_at || "";
+        if (!dateStr) return;
+        const monthKey = dateStr.slice(0, 7); // YYYY-MM
+        if (year && !monthKey.startsWith(year)) return;
+        const { total } = calcInvoiceTotals(inv);
+        monthly[monthKey] = (monthly[monthKey] || 0) + total;
+      });
+
+      const result = Object.entries(monthly)
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .map(([month, revenue]) => ({ month, revenue: Math.round(revenue) }));
+
+      return { months: result };
+    }
+
+    case "get_gst_summary": {
+      let q = supabase.from("invoices").select("invoice_data").eq("user_id", userId);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      let cgst = 0, sgst = 0, igst = 0;
+      (data || []).forEach((r) => {
+        const inv = r.invoice_data || {};
+        const { subtotal, taxType } = calcInvoiceTotals(inv);
+        const gstRate = parseFloat(inv.gstRate || 0) / 100;
+        const totalTax = subtotal * gstRate;
+        if (taxType === "INTRA_STATE") { cgst += totalTax / 2; sgst += totalTax / 2; }
+        else if (taxType === "INTER_STATE") { igst += totalTax; }
+      });
+
+      return {
+        cgst: Math.round(cgst),
+        sgst: Math.round(sgst),
+        igst: Math.round(igst),
+        totalGST: Math.round(cgst + sgst + igst),
+      };
+    }
+
+    // ── CUSTOMERS ───────────────────────────────────────────────────────────
+
+    case "get_all_customers": {
+      const limit = safeLimit(args.limit, 20);
+      let q = supabase.from("customers").select("customer_data, created_at")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false })
+        .limit(limit);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      return {
+        count: (data || []).length,
+        customers: (data || []).map((r) => ({
+          name: r.customer_data?.customerName || r.customer_data?.companyName || "—",
+          email: r.customer_data?.email || "",
+          phone: r.customer_data?.phone || "",
+        })),
+      };
+    }
+
+    case "get_top_customers": {
+      const limit = safeLimit(args.limit, 5);
+      let q = supabase.from("invoices").select("invoice_data").eq("user_id", userId);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      const totals = {};
+      (data || []).forEach((r) => {
+        const inv = r.invoice_data || {};
+        const name = inv.buyer?.customerName || inv.buyer?.companyName || "Unknown";
+        const { total } = calcInvoiceTotals(inv);
+        totals[name] = (totals[name] || 0) + total;
+      });
+
+      const top = Object.entries(totals)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, limit)
+        .map(([name, revenue]) => ({ name, revenue: Math.round(revenue) }));
+
+      return { customers: top };
+    }
+
+    // ── EXPENSES ────────────────────────────────────────────────────────────
+
+    case "get_expense_summary": {
+      let q = supabase.from("expenses").select("amount, status").eq("user_id", userId);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      const summary = { total: 0, approved: 0, pending: 0, paid: 0, rejected: 0, counts: {} };
+      (data || []).forEach((r) => {
+        const amt = parseFloat(r.amount || 0);
+        summary.total += amt;
+        summary.counts[r.status] = (summary.counts[r.status] || 0) + 1;
+        if (r.status === "Approved") summary.approved += amt;
+        else if (r.status === "Paid") summary.paid += amt;
+        else if (r.status === "Submitted" || r.status === "Under Review") summary.pending += amt;
+        else if (r.status === "Rejected") summary.rejected += amt;
+      });
+
+      return {
+        totalExpenses: Math.round(summary.total),
+        approvedAmount: Math.round(summary.approved),
+        pendingAmount: Math.round(summary.pending),
+        paidAmount: Math.round(summary.paid),
+        rejectedAmount: Math.round(summary.rejected),
+        countByStatus: summary.counts,
+      };
+    }
+
+    case "get_pending_expenses": {
+      const limit = safeLimit(args.limit, 10);
+      let q = supabase.from("expenses")
+        .select("expense_number, title, amount, status, submitted_at, employee_id, employees(full_name)")
+        .eq("user_id", userId)
+        .in("status", ["Submitted", "Under Review"])
+        .order("submitted_at", { ascending: false })
+        .limit(limit);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      return {
+        count: (data || []).length,
+        expenses: (data || []).map((r) => ({
+          number: r.expense_number,
+          title: r.title,
+          amount: Math.round(parseFloat(r.amount || 0)),
+          status: r.status,
+          submittedAt: r.submitted_at,
+          employee: r.employees?.full_name || "—",
+        })),
+      };
+    }
+
+    case "get_expenses_by_category": {
+      let q = supabase.from("expenses")
+        .select("amount, status, expense_categories(name)")
+        .eq("user_id", userId);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      const cats = {};
+      (data || []).forEach((r) => {
+        const cat = r.expense_categories?.name || "Uncategorized";
+        cats[cat] = (cats[cat] || 0) + parseFloat(r.amount || 0);
+      });
+
+      const result = Object.entries(cats)
+        .sort((a, b) => b[1] - a[1])
+        .map(([category, amount]) => ({ category, amount: Math.round(amount) }));
+
+      return { categories: result };
+    }
+
+    // ── EMPLOYEES ───────────────────────────────────────────────────────────
+
+    case "get_all_employees": {
+      let q = supabase.from("employees")
+        .select("full_name, department, designation, status, expense_role")
+        .eq("user_id", userId);
+      if (companyId) q = q.eq("company_id", companyId);
+      if (args.status) q = q.eq("status", args.status);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      return {
+        count: (data || []).length,
+        employees: (data || []).map((r) => ({
+          name: r.full_name,
+          department: r.department,
+          designation: r.designation,
+          status: r.status,
+        })),
+      };
+    }
+
+    // ── PROJECTS ────────────────────────────────────────────────────────────
+
+    case "get_all_projects": {
+      let q = supabase.from("projects").select("project_data, created_at")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false })
+        .limit(50);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      return {
+        count: (data || []).length,
+        projects: (data || []).map((r) => ({
+          name: r.project_data?.name || "—",
+          client: r.project_data?.clientName || "—",
+          status: r.project_data?.status || "—",
+          value: r.project_data?.totalValue || 0,
+        })),
+      };
+    }
+
+    // ── DASHBOARD ───────────────────────────────────────────────────────────
+
+    case "get_dashboard_summary": {
+      // Reuse invoice summary + customer count + expense summary in parallel
+      const [invResult, custResult, expResult] = await Promise.all([
+        executeTool("get_invoice_summary", {}, { userId, companyId }),
+        executeTool("get_all_customers", { limit: 1 }, { userId, companyId }),
+        executeTool("get_expense_summary", {}, { userId, companyId }).catch(() => null),
+      ]);
+
+      return {
+        invoices: invResult,
+        totalCustomers: custResult.count,
+        expenses: expResult,
+      };
+    }
+
+    default:
+      throw new Error(`Unknown tool: ${toolName}`);
+  }
+}

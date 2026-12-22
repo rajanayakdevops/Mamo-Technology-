@@ -1,0 +1,201 @@
+export const tools = [
+  // ── INVOICES ──────────────────────────────────────────────────────────────
+  {
+    type: "function",
+    function: {
+      name: "get_invoice_summary",
+      description: "Get total revenue, paid amount, unpaid amount, and invoice count. Use when user asks about total revenue, how much is collected, billing summary, or overall financial overview.",
+      parameters: { type: "object", properties: {}, required: [] },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_paid_invoices",
+      description: "Get all invoices with Paid payment status. Use when user asks about paid invoices, collected payments, or completed bills.",
+      parameters: {
+        type: "object",
+        properties: {
+          limit: { type: "number", description: "Max records to return, default 10" },
+        },
+        required: [],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_pending_invoices",
+      description: "Get all invoices with Unpaid or Partial payment status. Use when user asks about pending payments, outstanding amounts, or unpaid invoices.",
+      parameters: {
+        type: "object",
+        properties: {
+          limit: { type: "number", description: "Max records to return, default 10" },
+        },
+        required: [],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_overdue_invoices",
+      description: "Get invoices that are past their due date and still unpaid or partially paid. Use when user asks about overdue invoices or late payments.",
+      parameters: {
+        type: "object",
+        properties: {
+          limit: { type: "number", description: "Max records, default 10" },
+        },
+        required: [],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_recent_invoices",
+      description: "Get the most recently created invoices. Use when user asks about recent invoices, latest bills, or what was invoiced recently.",
+      parameters: {
+        type: "object",
+        properties: {
+          limit: { type: "number", description: "Number of invoices to return, default 5" },
+        },
+        required: [],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_invoices_by_customer",
+      description: "Get all invoices for a specific customer by name. Use when user asks about invoices for a particular client or company.",
+      parameters: {
+        type: "object",
+        properties: {
+          customerName: { type: "string", description: "Customer or company name to search" },
+        },
+        required: ["customerName"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_revenue_by_month",
+      description: "Get month-wise revenue breakdown. Use when user asks about monthly revenue, which month had highest billing, or revenue trends.",
+      parameters: {
+        type: "object",
+        properties: {
+          year: { type: "number", description: "Year to filter, e.g. 2025" },
+        },
+        required: [],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_gst_summary",
+      description: "Get total GST collected — CGST, SGST, IGST breakdown. Use when user asks about GST collected, tax liability, or GST summary.",
+      parameters: { type: "object", properties: {}, required: [] },
+    },
+  },
+
+  // ── CUSTOMERS ─────────────────────────────────────────────────────────────
+  {
+    type: "function",
+    function: {
+      name: "get_all_customers",
+      description: "Get the list of all customers. Use when user asks how many customers they have or wants to see their client list.",
+      parameters: {
+        type: "object",
+        properties: {
+          limit: { type: "number", description: "Max records, default 20" },
+        },
+        required: [],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_top_customers",
+      description: "Get top customers ranked by total invoice value. Use when user asks who their best clients are or which customer generates the most revenue.",
+      parameters: {
+        type: "object",
+        properties: {
+          limit: { type: "number", description: "Number of top customers, default 5" },
+        },
+        required: [],
+      },
+    },
+  },
+
+  // ── EXPENSES ──────────────────────────────────────────────────────────────
+  {
+    type: "function",
+    function: {
+      name: "get_expense_summary",
+      description: "Get total expenses, approved amount, pending amount, and count by status. Use when user asks about total expenses, how much was spent, or expense overview.",
+      parameters: { type: "object", properties: {}, required: [] },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_pending_expenses",
+      description: "Get all expenses submitted or under review waiting for approval. Use when user asks about pending expense approvals.",
+      parameters: {
+        type: "object",
+        properties: {
+          limit: { type: "number", description: "Max records, default 10" },
+        },
+        required: [],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_expenses_by_category",
+      description: "Get expense breakdown by category (Travel, Food, Software, etc.). Use when user asks which category has the most expenses.",
+      parameters: { type: "object", properties: {}, required: [] },
+    },
+  },
+
+  // ── EMPLOYEES ─────────────────────────────────────────────────────────────
+  {
+    type: "function",
+    function: {
+      name: "get_all_employees",
+      description: "Get the list of all employees. Use when user asks how many employees they have or wants to see the team list.",
+      parameters: {
+        type: "object",
+        properties: {
+          status: { type: "string", enum: ["active", "inactive", "on_leave", "terminated"] },
+        },
+        required: [],
+      },
+    },
+  },
+
+  // ── PROJECTS ──────────────────────────────────────────────────────────────
+  {
+    type: "function",
+    function: {
+      name: "get_all_projects",
+      description: "Get all projects. Use when user asks about their projects, active work, or project list.",
+      parameters: { type: "object", properties: {}, required: [] },
+    },
+  },
+
+  // ── DASHBOARD ─────────────────────────────────────────────────────────────
+  {
+    type: "function",
+    function: {
+      name: "get_dashboard_summary",
+      description: "Get a complete business overview — total invoices, revenue, paid vs unpaid, top customers, recent activity. Use when user asks for a business summary or general overview.",
+      parameters: { type: "object", properties: {}, required: [] },
+    },
+  },
+];
