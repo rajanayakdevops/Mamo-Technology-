@@ -409,12 +409,25 @@ export async function executeTool(toolName, args, { userId, companyId }) {
 
       return {
         count: (data || []).length,
-        projects: (data || []).map((r) => ({
-          name: r.project_data?.name || "—",
-          client: r.project_data?.clientName || "—",
-          status: r.project_data?.status || "—",
-          value: r.project_data?.totalValue || 0,
-        })),
+        projects: (data || []).map((r) => {
+          const p = r.project_data || {};
+          return {
+            name:        p.name        || "—",
+            client:      p.client      || "—",
+            description: p.description || "",
+            totalAmount: p.totalAmount || 0,
+            currency:    p.currency    || "INR",
+            startDate:   p.startDate   || "",
+            endDate:     p.endDate     || "",
+            milestones: (p.milestones || []).map((ms) => ({
+              name:    ms.name    || "—",
+              amount:  ms.amount  || 0,
+              dueDate: ms.dueDate || "",
+              notes:   ms.notes   || "",
+              status:  ms.invoiceId ? "invoiced" : "pending",
+            })),
+          };
+        }),
       };
     }
 

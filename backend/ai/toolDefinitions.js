@@ -184,7 +184,7 @@ export const tools = [
     type: "function",
     function: {
       name: "get_all_projects",
-      description: "Get all projects. Use when user asks about their projects, active work, or project list.",
+      description: "Get all projects with their milestones, budget, client, dates and milestone payment status. Use when user asks about projects, milestones, project budgets, or project progress.",
       parameters: { type: "object", properties: {}, required: [] },
     },
   },
