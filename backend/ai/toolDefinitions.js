@@ -231,6 +231,44 @@ export const tools = [
     },
   },
 
+  // ── ADD MILESTONE ──────────────────────────────────────────────────────────
+  {
+    type: "function",
+    function: {
+      name: "prepare_add_milestone",
+      description: "Extract milestone details and the target project name from the user's message and return a confirmation summary before adding. Use when user asks to add a milestone to an existing project. Do NOT save yet — just prepare and confirm.",
+      parameters: {
+        type: "object",
+        properties: {
+          projectName: { type: "string", description: "Name of the existing project to add the milestone to" },
+          milestoneName: { type: "string", description: "Name or title of the milestone" },
+          amount:        { type: "number", description: "Payment amount for this milestone" },
+          dueDate:       { type: "string", description: "Due date in YYYY-MM-DD format" },
+          notes:         { type: "string", description: "Optional notes about the milestone" },
+        },
+        required: ["projectName", "milestoneName"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "confirm_add_milestone",
+      description: "Actually add the milestone to the project in the database after user confirms. Only call this when user explicitly says yes, confirm, ok, proceed or similar confirmation.",
+      parameters: {
+        type: "object",
+        properties: {
+          projectName:   { type: "string" },
+          milestoneName: { type: "string" },
+          amount:        { type: "number" },
+          dueDate:       { type: "string" },
+          notes:         { type: "string" },
+        },
+        required: ["projectName", "milestoneName"],
+      },
+    },
+  },
+
   // ── DASHBOARD ─────────────────────────────────────────────────────────────
   {
     type: "function",

@@ -33,6 +33,16 @@ function formatToolResult(toolName, r) {
         ? `Project "${r.name}" created successfully! You can now view it in the Projects section and start adding milestones.`
         : `Failed to create project: ${r.error || "Unknown error"}`;
 
+    case "prepare_add_milestone": {
+      const m = r.milestone || {};
+      return `I'll add the following milestone to **${r.projectName}**:\n\n- Milestone: ${m.name}\n- Amount: ${fmt(m.amount)}\n- Due Date: ${m.dueDate || "Not specified"}\n- Notes: ${m.notes || "None"}\n\nShall I go ahead and add this? Reply yes to confirm.`;
+    }
+
+    case "confirm_add_milestone":
+      return r.success
+        ? `Milestone "${r.milestoneName}" added to project "${r.projectName}" successfully!`
+        : `Failed to add milestone: ${r.error || "Unknown error"}`;
+
     case "get_invoice_summary":
       return `Invoice Summary:\n- Total Invoices: ${r.totalInvoices}\n- Total Revenue: ${fmt(r.totalRevenue)}\n- Paid: ${fmt(r.paidAmount)} (${r.paidCount} invoices)\n- Unpaid: ${fmt(r.unpaidAmount)} (${r.unpaidCount} invoices)\n- Partial: ${r.partialCount} invoices`;
 

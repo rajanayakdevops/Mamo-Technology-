@@ -447,6 +447,50 @@ export async function executeTool(toolName, args, { userId, companyId }) {
       return { success: true, projectId, name, message: "Project created successfully." };
     }
 
+    // ── ADD MILESTONE ────────────────────────────────────────────────────────
+
+    case "prepare_add_milestone": {
+      const { projectName, milestoneName, amount, dueDate, notes } = args;
+      return {
+        ready: true,
+        projectName,
+        milestone: {
+          name:    milestoneName || "—",
+          amount:  amount  || 0,
+          dueDate: dueDate || "",
+          notes:   notes   || "",
+        },
+        message: "Milestone details extracted. Awaiting user confirmation.",
+      };
+    }
+
+    case "confirm_add_milestone": {
+      const { projectName, milestoneName, amount, dueDate, notes } = args;
+
+      let q = supabase.from("projects").select("id, project_data")
+        .eq("user_id", userId);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      const row = (data || []).find(
+        (r) => (r.project_data?.name || "").toLowerCase() === (projectName || "").toLowerCase()
+      );
+      if (!row) throw new Error(`Project "${projectName}" not found.`);
+
+      const projectData = row.project_data || {};
+      const milestones = Array.isArray(projectData.milestones) ? [...projectData.milestones] : [];
+      milestones.push({ name: milestoneName, amount: amount || 0, dueDate: dueDate || "", notes: notes || "" });
+
+      const { error: updateError } = await supabase.from("projects")
+        .update({ project_data: { ...projectData, milestones }, updated_at: new Date().toISOString() })
+        .eq("id", row.id)
+        .eq("user_id", userId);
+      if (updateError) throw new Error(updateError.message);
+
+      return { success: true, projectName, milestoneName, message: "Milestone added successfully." };
+    }
+
     // ── PROJECTS ────────────────────────────────────────────────────────────
 
     case "get_all_projects": {
