@@ -1,6 +1,7 @@
-// export default function ContractorInvoice({ invoice, companyProfile, invoiceRef, bankAccounts }) {
-//   return <div ref={invoiceRef}>Hello — ContractorInvoice</div>;
-// }
+// // export default function ContractorInvoice({ invoice, companyProfile, invoiceRef, bankAccounts }) {
+// //   return <div ref={invoiceRef}>Hello — ContractorInvoice</div>;
+// // }
+
 
 import { useEffect, useRef, useState } from "react";
 import { amountInWords, calculateInvoiceTotals, formatMoney } from "../../utils/invoice";
@@ -11,11 +12,11 @@ import PaymentDetailsRow from "../PaymentDetailsRow";
 /* ════════════════════════════════════════════════════════════════════
    CONTRACTOR / PROJECT INVOICE TEMPLATE
    Inspired by modern printable contractor invoices:
-   - Soft sage bands at the top and bottom of the page
+   - Slate bands at the top and bottom of the page
    - Letter-spaced company name + tagline on the left, contact block on the right
    - "Billed to" / "Ship to" on the left, invoice details (No / Date / Due…) on the right
    - Project strip (project + milestone) shown prominently
-   - Grid table with sage header, sub-total / tax summary, boxed TOTAL
+   - Grid table with slate header, sub-total / tax summary, boxed TOTAL
    - Payment Info + Remarks, signature block
    Every field from the original template is preserved.
    ════════════════════════════════════════════════════════════════════ */
@@ -23,15 +24,15 @@ import PaymentDetailsRow from "../PaymentDetailsRow";
 const PAGE_W = 794;
 
 const C = {
-  band: "#9dbdb0", // soft sage (top / bottom bands)
-  accent: "#456860", // deep sage (headings, table header)
-  ink: "#27332f",
-  text: "#374441",
-  muted: "#7b8a85",
-  faint: "#a8b5b0",
-  line: "#cfdcd7",
-  lineSoft: "#e4ece9",
-  tint: "#f2f7f5",
+  band: "#2f3e52", // slate navy (top / bottom bands)
+  accent: "#2f3e52", // slate navy (headings, table header)
+  ink: "#1f2933",
+  text: "#374151",
+  muted: "#6b7280",
+  faint: "#a8b0ba",
+  line: "#d3d9e0",
+  lineSoft: "#e5e9ee",
+  tint: "#f3f5f7",
 };
 
 /* ───────────────────────── helpers ───────────────────────── */

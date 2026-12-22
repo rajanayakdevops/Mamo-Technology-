@@ -1,6 +1,6 @@
-// export default function CorporateInvoice({ invoice, companyProfile, invoiceRef, bankAccounts }) {
-//   return <div ref={invoiceRef}>Hello — CorporateInvoice</div>;
-// }
+// // export default function CorporateInvoice({ invoice, companyProfile, invoiceRef, bankAccounts }) {
+// //   return <div ref={invoiceRef}>Hello — CorporateInvoice</div>;
+// // }
 
 import { useEffect, useRef, useState } from "react";
 import { amountInWords, calculateInvoiceTotals, formatMoney } from "../../utils/invoice";
@@ -8,33 +8,15 @@ import { INVOICE_TYPES } from "../../data/defaults";
 import { getInvoicePaymentDetails } from "../../utils/paymentDetails";
 import PaymentDetailsRow from "../PaymentDetailsRow";
 
-/* ════════════════════════════════════════════════════════════════════
-   CORPORATE PROFESSIONAL INVOICE TEMPLATE  (v2 — new layout)
-   Inspired by modern Canva-style corporate invoices:
-   - Top accent bar, logo + company block on the left, BIG title on the right
-   - Registration-ID strip, bordered key-facts strip (No / Date / Due / Terms…)
-   - Billed To | Shipped To with underlined section labels (no heavy boxes)
-   - Navy table header, clean hairline rows
-   - Words + payment info on the left, totals with navy "Grand Total" bar on right
-   - "Payment Information" section (bank + QR), Terms, signatures
-   - Footer: Thank-you line + contact details, bottom accent bar
-   Every field from the original template is preserved.
-   ════════════════════════════════════════════════════════════════════ */
-
 const PAGE_W = 794;
 
 const C = {
-  navy: "#10264a",
-  blue: "#1d4ed8",
-  gold: "#b8934a",
   ink: "#0f172a",
   text: "#1e293b",
   muted: "#64748b",
   faint: "#94a3b8",
   line: "#cbd5e1",
   lineSoft: "#e2e8f0",
-  tint: "#f1f5f9",
-  tintBlue: "#eef3fb",
 };
 
 /* ───────────────────────── helpers ───────────────────────── */
@@ -229,13 +211,8 @@ export default function InvoicePreview({
 
   const consignee = invoice.consignee?.sameAsBuyer ? invoice.buyer : invoice.consignee;
 
-  // Payment-status pill colours
-  const statusTheme =
-    invoice.paymentStatus === "Paid"
-      ? { bg: "#dcfce7", fg: "#15803d", bd: "#86efac" }
-      : invoice.paymentStatus === "Unpaid"
-      ? { bg: "#fee2e2", fg: "#b91c1c", bd: "#fca5a5" }
-      : { bg: "#fef9c3", fg: "#92400e", bd: "#fde68a" };
+  const statusColor =
+    invoice.paymentStatus === "Paid" ? "#15803d" : invoice.paymentStatus === "Unpaid" ? "#b91c1c" : "#92400e";
 
   const showStatus = invoice.paymentStatus && invoice.showPaymentStatus !== false;
 
@@ -297,12 +274,6 @@ export default function InvoicePreview({
               }}
               style={{ ...S.page, overflow: "visible" }}
             >
-              {/* ═════════ TOP ACCENT BAR ═════════ */}
-              <div style={S.topBar}>
-                <div style={{ flex: 1, background: C.navy }} />
-                <div style={{ width: 110, background: C.gold }} />
-              </div>
-
               <div style={S.body}>
                 {/* ═════════ HEADER: company (left) | big title (right) ═════════ */}
                 <div style={S.header}>
@@ -330,31 +301,18 @@ export default function InvoicePreview({
                     {invoice.invoiceSubtitle && <div style={S.titleSub}>{invoice.invoiceSubtitle}</div>}
 
                     {showStatus && (
-                      <span
-                        style={{
-                          ...S.pill,
-                          background: statusTheme.bg,
-                          color: statusTheme.fg,
-                          border: `1px solid ${statusTheme.bd}`,
-                        }}
-                      >
-                        {String(invoice.paymentStatus).toUpperCase()}
-                      </span>
+                      <div style={{ ...S.status, color: statusColor }}>
+                        {invoice.paymentStatus}
+                      </div>
                     )}
 
                     {/* Milestone badge — only when linked to a project milestone */}
                     {invoice.invoiceType === "milestone" && invoice.milestoneName && (
                       <div style={{ marginTop: 8, display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                         <span
-                          style={{
-                            ...S.pill,
-                            marginTop: 0,
-                            background: "#ede9fe",
-                            color: "#6d28d9",
-                            border: "1px solid #c4b5fd",
-                          }}
+                          style={{ fontSize: 9.5, fontWeight: 700 }}
                         >
-                          ◆ MILESTONE INVOICE
+                          Milestone Invoice
                         </span>
                         {invoice.projectName && (
                           <span style={{ fontSize: 9, color: C.muted }}>
@@ -437,7 +395,7 @@ export default function InvoicePreview({
                     })}
                   </tbody>
                 </table>
-                <div style={{ height: 2, background: C.navy }} />
+                <div style={{ borderTop: `1px solid ${C.ink}` }} />
 
                 {/* ═════════ HSN / SAC TAX SUMMARY ═════════ */}
                 {gstRate > 0 && hsnRows.length > 0 && (
@@ -487,7 +445,7 @@ export default function InvoicePreview({
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={S.words}>
                       <div style={S.wordsLabel}>Amount in Words</div>
-                      <div style={{ fontSize: 10.5, fontStyle: "italic", fontWeight: 600, lineHeight: 1.55, color: C.ink }}>
+                      <div style={{ fontSize: 10.5, fontWeight: 700, lineHeight: 1.55, color: C.ink }}>
                         {amountInWords(totals.totalInr, cur)}
                       </div>
                     </div>
@@ -525,7 +483,7 @@ export default function InvoicePreview({
                     )}
                     {totals.roundOff !== 0 && <TRow label="Round Off" value={formatMoney(totals.roundOff, cur)} />}
                     <div style={S.grand}>
-                      <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" }}>
+                      <span style={{ fontSize: 11, fontWeight: 700 }}>
                         Grand Total
                       </span>
                       <span style={{ fontSize: 15, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
@@ -536,7 +494,7 @@ export default function InvoicePreview({
                 </div>
 
                 {/* ═════════ PAYMENT INFORMATION (bank + QR) ═════════ */}
-                <div style={{ marginTop: 24 }}>
+                <div style={{ marginTop: 16 }}>
                   <SecLabel>Payment Information</SecLabel>
                   <div style={{ display: "flex", alignItems: "flex-start", gap: 20 }}>
                     <div style={S.bankGrid}>
@@ -551,7 +509,7 @@ export default function InvoicePreview({
                     {invoice.showQr && companyProfile.qrCode && (
                       <div style={{ textAlign: "center", flexShrink: 0 }}>
                         <img src={companyProfile.qrCode} alt="QR" style={{ width: 80, height: 80, objectFit: "contain", display: "block" }} />
-                        <div style={{ fontSize: 8, color: C.muted, marginTop: 3, letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 700 }}>
+                        <div style={{ fontSize: 8, color: C.muted, marginTop: 3 }}>
                           Scan to pay
                         </div>
                       </div>
@@ -561,12 +519,12 @@ export default function InvoicePreview({
 
                 {/* ═════════ TERMS · DECLARATION · PAYMENT DETAILS · NOTES ═════════ */}
                 {(invoice.declaration || payment.details || payment.notes) && (
-                  <div style={{ marginTop: 22 }}>
+                  <div style={{ marginTop: 14 }}>
                     <SecLabel>Terms &amp; Conditions</SecLabel>
                     {invoice.declaration && (
                       <div style={{ fontSize: 9.5, lineHeight: 1.65, marginBottom: 8 }}>
                         <b>Declaration: </b>
-                        <span style={{ fontStyle: "italic" }}>{invoice.declaration}</span>
+                        <span>{invoice.declaration}</span>
                       </div>
                     )}
 
@@ -589,15 +547,15 @@ export default function InvoicePreview({
                 {/* ═════════ SIGNATURES ═════════ */}
                 <div style={S.sigRow}>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 700, fontSize: 10, color: C.navy, marginBottom: 3 }}>Customer Acknowledgement</div>
+                    <div style={{ fontWeight: 700, fontSize: 10, color: C.ink, marginBottom: 3 }}>Customer Acknowledgement</div>
                     <div style={{ fontSize: 9, color: C.muted }}>Received goods/services in good condition</div>
-                    <div style={{ marginTop: 46, width: 190, borderTop: `1px solid ${C.faint}`, paddingTop: 5, fontSize: 9, color: C.muted }}>
+                    <div style={{ marginTop: 32, width: 190, borderTop: `1px solid ${C.faint}`, paddingTop: 5, fontSize: 9, color: C.muted }}>
                       Signature &amp; Stamp
                     </div>
                   </div>
 
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right" }}>
-                    <div style={{ fontWeight: 700, fontSize: 10, color: C.navy, marginBottom: 4 }}>For {companyProfile.name}</div>
+                    <div style={{ fontWeight: 700, fontSize: 10, color: C.ink, marginBottom: 4 }}>For {companyProfile.name}</div>
                     <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "flex-end", gap: 10, margin: "4px 0" }}>
                       {companyProfile.stampImage && (
                         <img
@@ -626,9 +584,6 @@ export default function InvoicePreview({
                 <div style={S.footer}>
                   <div>
                     <div style={S.thanks}>Thank you for your business</div>
-                    <div style={{ fontSize: 8.5, color: C.faint, marginTop: 3 }}>
-                      This is a computer-generated invoice. No signature required.
-                    </div>
                   </div>
                   {hasFooterContact && (
                     <div style={{ textAlign: "right" }}>
@@ -640,11 +595,6 @@ export default function InvoicePreview({
                 </div>
               </div>
 
-              {/* ═════════ BOTTOM ACCENT BAR ═════════ */}
-              <div style={S.topBar}>
-                <div style={{ width: 110, background: C.gold }} />
-                <div style={{ flex: 1, background: C.navy }} />
-              </div>
             </div>
           </div>
         </div>
@@ -659,15 +609,16 @@ const S = {
   page: {
     width: PAGE_W,
     background: "#fff",
-    fontFamily: "'Segoe UI', 'Helvetica Neue', Arial, Helvetica, sans-serif",
+    fontFamily: "Arial, Helvetica, sans-serif",
     fontSize: 10,
     color: C.text,
     padding: 0,
     boxSizing: "border-box",
     lineHeight: 1.45,
+    WebkitPrintColorAdjust: "exact",
+    printColorAdjust: "exact",
   },
-  body: { padding: "24px 38px 22px" },
-  topBar: { display: "flex", height: 10 },
+  body: { padding: "20px 38px 14px" },
 
   /* header */
   header: {
@@ -675,32 +626,16 @@ const S = {
     justifyContent: "space-between",
     alignItems: "flex-start",
     paddingBottom: 16,
-    borderBottom: `2px solid ${C.navy}`,
+    borderBottom: `1px solid ${C.ink}`,
   },
   brand: { display: "flex", alignItems: "flex-start", gap: 14, minWidth: 0, maxWidth: "50%" },
   logo: { maxWidth: 84, maxHeight: 70, objectFit: "contain", display: "block", flexShrink: 0 },
-  coName: { fontWeight: 700, fontSize: 15, color: C.navy, letterSpacing: "0.01em" },
+  coName: { fontWeight: 700, fontSize: 15, color: C.ink, letterSpacing: "0.01em" },
   coTag: { fontSize: 9.5, color: C.muted, marginTop: 1 },
   coAddr: { fontSize: 9.5, lineHeight: 1.6, color: C.text },
-  titleMain: {
-    fontWeight: 800,
-    fontSize: 34,
-    color: C.navy,
-    letterSpacing: "0.03em",
-    textTransform: "uppercase",
-    lineHeight: 1.05,
-    wordBreak: "break-word",
-  },
+  titleMain: { fontWeight: 700, fontSize: 20, color: C.ink, lineHeight: 1.2, wordBreak: "break-word" },
   titleSub: { fontSize: 10.5, color: C.muted, marginTop: 4 },
-  pill: {
-    display: "inline-block",
-    marginTop: 8,
-    padding: "2px 12px",
-    borderRadius: 3,
-    fontSize: 8.5,
-    fontWeight: 700,
-    letterSpacing: "0.1em",
-  },
+  status: { fontSize: 10.5, fontWeight: 700, marginTop: 4 },
 
   /* registration strip */
   idStrip: {
@@ -712,7 +647,7 @@ const S = {
     borderBottom: `1px solid ${C.line}`,
   },
   idChip: { display: "flex", gap: 6, fontSize: 9.5 },
-  idLabel: { fontSize: 8, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: C.muted, paddingTop: 1 },
+  idLabel: { color: C.muted },
   idValue: { color: C.ink, fontWeight: 700 },
 
   /* key facts grid */
@@ -725,20 +660,11 @@ const S = {
     marginTop: 16,
   },
   metaCell: { background: "#fff", padding: "8px 12px", minHeight: 36, boxSizing: "border-box" },
-  metaLabel: { fontSize: 8, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: C.muted },
-  metaValue: { fontSize: 10.5, fontWeight: 700, color: C.navy, marginTop: 2, wordBreak: "break-word" },
+  metaLabel: { fontSize: 9, color: C.muted },
+  metaValue: { fontSize: 10.5, fontWeight: 700, color: C.ink, marginTop: 2, wordBreak: "break-word" },
 
   /* section label */
-  secLabel: {
-    fontSize: 9,
-    fontWeight: 800,
-    letterSpacing: "0.16em",
-    textTransform: "uppercase",
-    color: C.navy,
-    paddingBottom: 4,
-    marginBottom: 8,
-    borderBottom: `2px solid ${C.navy}`,
-  },
+  secLabel: { fontSize: 10.5, fontWeight: 700, color: C.ink, paddingBottom: 3, marginBottom: 7, borderBottom: `1px solid ${C.line}` },
 
   /* parties */
   parties: { display: "flex", gap: 20, marginTop: 20, alignItems: "stretch" },
@@ -748,31 +674,14 @@ const S = {
 
   /* tables */
   tbl: { width: "100%", borderCollapse: "collapse" },
-  th: {
-    padding: "9px 6px",
-    fontSize: 8.5,
-    fontWeight: 700,
-    letterSpacing: "0.06em",
-    textTransform: "uppercase",
-    color: "#fff",
-    background: C.navy,
-    verticalAlign: "middle",
-  },
+  th: { padding: "7px 6px", fontSize: 9.5, fontWeight: 700, color: C.ink, borderTop: `1px solid ${C.ink}`, borderBottom: `1px solid ${C.ink}`, verticalAlign: "middle" },
   td: {
     padding: "10px 6px",
     fontSize: 10,
     borderBottom: `1px solid ${C.lineSoft}`,
     verticalAlign: "top",
   },
-  thSoft: {
-    padding: "7px 6px",
-    fontSize: 8.5,
-    fontWeight: 700,
-    letterSpacing: "0.06em",
-    textTransform: "uppercase",
-    color: C.navy,
-    background: C.tintBlue,
-  },
+  thSoft: { padding: "6px", fontSize: 9, fontWeight: 700, color: C.ink, borderBottom: `1px solid ${C.line}` },
   tdSoft: {
     padding: "7px 6px",
     fontSize: 9.5,
@@ -783,19 +692,8 @@ const S = {
 
   /* words + totals */
   lower: { display: "flex", gap: 24, marginTop: 20, alignItems: "flex-start" },
-  words: {
-    padding: "10px 14px",
-    background: C.tintBlue,
-    borderLeft: `4px solid ${C.gold}`,
-  },
-  wordsLabel: {
-    fontSize: 8,
-    fontWeight: 800,
-    letterSpacing: "0.12em",
-    textTransform: "uppercase",
-    color: C.navy,
-    marginBottom: 4,
-  },
+  words: {},
+  wordsLabel: { fontSize: 9, color: C.muted, marginBottom: 3 },
   kvKey: { display: "inline-block", width: 96, color: C.muted },
   totals: { width: 290, flexShrink: 0 },
   tRow: {
@@ -805,15 +703,7 @@ const S = {
     fontSize: 10,
     borderBottom: `1px solid ${C.lineSoft}`,
   },
-  grand: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginTop: 6,
-    padding: "11px 12px",
-    background: C.navy,
-    color: "#fff",
-  },
+  grand: { display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 6, padding: "8px 4px", color: C.ink, borderTop: `1px solid ${C.ink}`, borderBottom: `3px double ${C.ink}` },
 
   /* bank */
   bankGrid: { flex: 1, display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 24, rowGap: 4 },
@@ -829,7 +719,7 @@ const S = {
   sigRow: {
     display: "flex",
     gap: 40,
-    marginTop: 26,
+    marginTop: 16,
     paddingTop: 14,
     borderTop: `1px solid ${C.line}`,
   },
@@ -839,10 +729,10 @@ const S = {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "flex-end",
-    marginTop: 22,
+    marginTop: 16,
     paddingTop: 12,
-    borderTop: `2px solid ${C.navy}`,
+    borderTop: `1px solid ${C.line}`,
   },
-  thanks: { fontSize: 10.5, fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase", color: C.navy },
+  thanks: { fontSize: 10, color: C.ink },
   footLine: { fontSize: 9, color: C.text, lineHeight: 1.55 },
 };

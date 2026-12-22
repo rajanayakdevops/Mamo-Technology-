@@ -1547,18 +1547,31 @@ function InvoicesPage({ drafts, services, creditNotes, searchValue, onSearchChan
 }
 
 const INVOICE_TEMPLATE_OPTIONS = [
-  { id: "classic",    label: "Classic GST Invoice" },
-  { id: "minimal",    label: "Modern Minimal Invoice" },
-  { id: "corporate",  label: "Corporate Professional Invoice" },
-  { id: "retail",     label: "Retail / Compact GST Invoice" },
-  { id: "contractor", label: "Contractor / Project Invoice" },
-  { id: "export",     label: "Export / International Invoice" },
+  { id: "classic",    label: "Classic GST",      desc: "Standard Indian GST invoice" },
+  { id: "minimal",    label: "Modern Minimal",   desc: "Clean, distraction-free layout" },
+  { id: "corporate",  label: "Corporate",        desc: "Professional enterprise style" },
+  { id: "retail",     label: "Retail / Compact", desc: "Compact layout for retail billing" },
+  { id: "contractor", label: "Contractor",        desc: "Project & milestone invoices" },
+  { id: "export",     label: "Export / Intl",    desc: "Multi-currency export invoices" },
 ];
 
 function CreateInvoicePage({ invoice, companyProfile, invoiceRef, onSave, onBack, onCopy, onMenuToggle, bankAccounts, children }) {
   const previewRef = useRef(null);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState("classic");
+  const [templatePickerOpen, setTemplatePickerOpen] = useState(false);
+  const templatePickerRef = useRef(null);
+
+  useEffect(() => {
+    if (!templatePickerOpen) return;
+    function handleClick(e) {
+      if (templatePickerRef.current && !templatePickerRef.current.contains(e.target)) {
+        setTemplatePickerOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, [templatePickerOpen]);
 
   useEffect(() => {
     const previewEl = previewRef.current;
@@ -1599,15 +1612,53 @@ function CreateInvoicePage({ invoice, companyProfile, invoiceRef, onSave, onBack
           <div className="workspace-preview-card workspace-preview-bottom" ref={previewRef}>
             <div className="workspace-card-header" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <h2>Live Preview</h2>
-              <select
-                value={selectedTemplate}
-                onChange={e => setSelectedTemplate(e.target.value)}
-                style={{ fontSize: 13, padding: "4px 8px", borderRadius: 6, border: "1px solid var(--border)", background: "var(--surface)", color: "var(--text)" }}
-              >
-                {INVOICE_TEMPLATE_OPTIONS.map(t => (
-                  <option key={t.id} value={t.id}>{t.label}</option>
-                ))}
-              </select>
+              <div ref={templatePickerRef} style={{ position: "relative" }}>
+                <button
+                  type="button"
+                  onClick={() => setTemplatePickerOpen(o => !o)}
+                  style={{
+                    display: "flex", alignItems: "center", gap: 7,
+                    padding: "6px 12px", borderRadius: 8,
+                    border: "1.5px solid var(--border)",
+                    background: templatePickerOpen ? "var(--surface3)" : "var(--surface2)",
+                    color: "var(--text)", cursor: "pointer", fontSize: 13, fontWeight: 500,
+                    transition: "background 0.15s",
+                  }}
+                >
+                  <span>{INVOICE_TEMPLATE_OPTIONS.find(t => t.id === selectedTemplate)?.label}</span>
+                  <ChevronDown size={13} style={{ opacity: 0.6, transform: templatePickerOpen ? "rotate(180deg)" : "none", transition: "transform 0.2s" }} />
+                </button>
+
+                {templatePickerOpen && (
+                  <div style={{
+                    position: "absolute", top: "calc(100% + 8px)", right: 0,
+                    background: "var(--surface1, #fff)",
+                    border: "1.5px solid var(--border)",
+                    borderRadius: 12, boxShadow: "0 8px 32px rgba(0,0,0,0.13)",
+                    padding: 10, zIndex: 200,
+                    display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8,
+                    width: 340,
+                  }}>
+                    {INVOICE_TEMPLATE_OPTIONS.map(t => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => { setSelectedTemplate(t.id); setTemplatePickerOpen(false); }}
+                        style={{
+                          display: "flex", flexDirection: "column", alignItems: "flex-start",
+                          gap: 4, padding: "10px 12px", borderRadius: 9, cursor: "pointer",
+                          border: selectedTemplate === t.id ? "2px solid var(--accent, #6366f1)" : "1.5px solid var(--border)",
+                          background: selectedTemplate === t.id ? "var(--accent-light, #eef2ff)" : "var(--surface2)",
+                          textAlign: "left", transition: "border-color 0.15s, background 0.15s",
+                        }}
+                      >
+                        <span style={{ fontSize: 12, fontWeight: 700, color: "var(--text)", lineHeight: 1.2 }}>{t.label}</span>
+                        <span style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.3 }}>{t.desc}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
             <div className="preview-frame">
               {selectedTemplate === "classic" && <InvoicePreview invoice={invoice} companyProfile={companyProfile} invoiceRef={invoiceRef} bankAccounts={bankAccounts} />}
