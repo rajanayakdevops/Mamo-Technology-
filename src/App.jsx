@@ -2566,17 +2566,27 @@ function InvoiceStudio({ authUser, onLogout }) {
   // ── Supabase Realtime: auto-refresh projects on any DB change ──────────────
   useEffect(() => {
     if (!authUser?.id) return;
+    const companyId = activeProfileId !== "default" ? activeProfileId : null;
+    const refresh = () => { fetchProjects(companyId).then(setProjects).catch(() => {}); };
     const channel = supabase
       .channel(`projects-${activeProfileId}`)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "projects", filter: `user_id=eq.${authUser.id}` },
-        () => { fetchProjects(activeProfileId).then(setProjects).catch(() => {}); }
-      )
-      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "projects", filter: `user_id=eq.${authUser.id}` },
-        () => { fetchProjects(activeProfileId).then(setProjects).catch(() => {}); }
-      )
-      .on("postgres_changes", { event: "DELETE", schema: "public", table: "projects" },
-        () => { fetchProjects(activeProfileId).then(setProjects).catch(() => {}); }
-      )
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "projects", filter: `user_id=eq.${authUser.id}` }, refresh)
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "projects", filter: `user_id=eq.${authUser.id}` }, refresh)
+      .on("postgres_changes", { event: "DELETE", schema: "public", table: "projects" }, refresh)
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [authUser?.id, activeProfileId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ── Supabase Realtime: auto-refresh customers on any DB change ────────────
+  useEffect(() => {
+    if (!authUser?.id) return;
+    const companyId = activeProfileId !== "default" ? activeProfileId : null;
+    const refresh = () => { fetchCustomers(companyId).then(setCustomers).catch(() => {}); };
+    const channel = supabase
+      .channel(`customers-${activeProfileId}`)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "customers", filter: `user_id=eq.${authUser.id}` }, refresh)
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "customers", filter: `user_id=eq.${authUser.id}` }, refresh)
+      .on("postgres_changes", { event: "DELETE", schema: "public", table: "customers" }, refresh)
       .subscribe();
     return () => { supabase.removeChannel(channel); };
   }, [authUser?.id, activeProfileId]); // eslint-disable-line react-hooks/exhaustive-deps

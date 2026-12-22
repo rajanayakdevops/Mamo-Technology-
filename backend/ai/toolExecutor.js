@@ -258,7 +258,7 @@ export async function executeTool(toolName, args, { userId, companyId }) {
 
     case "get_all_customers": {
       const limit = safeLimit(args.limit, 20);
-      let q = supabase.from("customers").select("customer_data, created_at")
+      let q = supabase.from("customers").select("customer_name, company_name, email, phone, created_at")
         .eq("user_id", userId)
         .order("created_at", { ascending: false })
         .limit(limit);
@@ -269,9 +269,9 @@ export async function executeTool(toolName, args, { userId, companyId }) {
       return {
         count: (data || []).length,
         customers: (data || []).map((r) => ({
-          name: r.customer_data?.customerName || r.customer_data?.companyName || "—",
-          email: r.customer_data?.email || "",
-          phone: r.customer_data?.phone || "",
+          name: r.customer_name || r.company_name || "—",
+          email: r.email || "",
+          phone: r.phone || "",
         })),
       };
     }
@@ -394,6 +394,46 @@ export async function executeTool(toolName, args, { userId, companyId }) {
           status: r.status,
         })),
       };
+    }
+
+    // ── CREATE CUSTOMER ────────────────────────────────────────────────────────
+
+    case "prepare_create_customer": {
+      const { customer_name, company_name, email, phone, gstin, address, country } = args;
+      return {
+        ready: true,
+        customer: {
+          customer_name: customer_name || "—",
+          company_name:  company_name  || "",
+          email:         email         || "",
+          phone:         phone         || "",
+          gstin:         gstin         || "",
+          address:       address       || "",
+          country:       country       || "India",
+        },
+        message: "Customer details extracted. Awaiting user confirmation.",
+      };
+    }
+
+    case "confirm_create_customer": {
+      const { customer_name, company_name, email, phone, gstin, address, country } = args;
+      const row = {
+        user_id:       userId,
+        customer_name: customer_name || "",
+        company_name:  company_name  || "",
+        email:         email         || "",
+        phone:         phone         || "",
+        gstin:         gstin         || "",
+        address:       address       || "",
+        country:       country       || "India",
+        created_at:    new Date().toISOString(),
+      };
+      if (companyId) row.company_id = companyId;
+
+      const { error } = await supabase.from("customers").insert(row);
+      if (error) throw new Error(error.message);
+
+      return { success: true, customer_name, message: "Customer created successfully." };
     }
 
     // ── CREATE PROJECT ────────────────────────────────────────────────────

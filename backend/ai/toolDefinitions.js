@@ -260,6 +260,48 @@ export const tools = [
     },
   },
 
+  // ── CREATE CUSTOMER ─────────────────────────────────────────────────────────
+  {
+    type: "function",
+    function: {
+      name: "prepare_create_customer",
+      description: "Extract customer details from the user's message and return a confirmation summary before creating. Use when user asks to create or add a new customer. Do NOT save yet — just prepare and confirm.",
+      parameters: {
+        type: "object",
+        properties: {
+          customer_name: { type: "string", description: "Individual customer name" },
+          company_name:  { type: "string", description: "Company or business name" },
+          email:         { type: "string", description: "Email address" },
+          phone:         { type: "string", description: "Phone number" },
+          gstin:         { type: "string", description: "GST Identification Number" },
+          address:       { type: "string", description: "Full address" },
+          country:       { type: "string", description: "Country, default India" },
+        },
+        required: ["customer_name"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "confirm_create_customer",
+      description: "Actually save the customer to the database after user confirms. Only call this when user explicitly says yes, confirm, ok, proceed or similar confirmation.",
+      parameters: {
+        type: "object",
+        properties: {
+          customer_name: { type: "string" },
+          company_name:  { type: "string" },
+          email:         { type: "string" },
+          phone:         { type: "string" },
+          gstin:         { type: "string" },
+          address:       { type: "string" },
+          country:       { type: "string" },
+        },
+        required: ["customer_name"],
+      },
+    },
+  },
+
   // ── ADD MILESTONE ──────────────────────────────────────────────────────────
   {
     type: "function",

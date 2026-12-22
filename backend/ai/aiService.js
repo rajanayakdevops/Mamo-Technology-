@@ -3,7 +3,9 @@ import { tools } from "./toolDefinitions.js";
 import { executeTool } from "./toolExecutor.js";
 
 const SYSTEM_PROMPT = `You are an AI assistant built into Smart Billing Desk, an Indian GST billing and expense management application.
-You help business owners quickly get insights about their invoices, payments, customers, expenses, and employees.
+You help business owners get insights AND perform actions like creating customers, projects, and milestones.
+When a user asks to create or add something, ALWAYS use the appropriate prepare_ tool first to confirm details, then the confirm_ tool after they say yes.
+Never tell the user you cannot create or save records — you have tools to do this.
 Always respond in a friendly, concise manner. Format currency amounts in Indian Rupees (₹) with commas.
 When listing items, keep it brief — top 5 max unless asked for more.
 Never make up data — only use what the tools return.
@@ -23,6 +25,16 @@ function fmt(n) {
 
 function formatToolResult(toolName, r) {
   switch (toolName) {
+    case "prepare_create_customer": {
+      const c = r.customer || {};
+      return `I'll create the following customer:\n\n- Name: ${c.customer_name}\n- Company: ${c.company_name || "Not specified"}\n- Email: ${c.email || "Not specified"}\n- Phone: ${c.phone || "Not specified"}\n- GSTIN: ${c.gstin || "Not specified"}\n- Address: ${c.address || "Not specified"}\n- Country: ${c.country}\n\nShall I go ahead and create this? Reply yes to confirm.`;
+    }
+
+    case "confirm_create_customer":
+      return r.success
+        ? `Customer "${r.customer_name}" created successfully! You can now view them in the Customers section.`
+        : `Failed to create customer: ${r.error || "Unknown error"}`;
+
     case "prepare_delete_project":
       return `Are you sure you want to delete project **"${r.projectName}"**? This action cannot be undone. Reply yes to confirm.`;
 
