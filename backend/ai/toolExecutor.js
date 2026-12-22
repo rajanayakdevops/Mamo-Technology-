@@ -66,7 +66,7 @@ export async function executeTool(toolName, args, { userId, companyId }) {
       if (error) throw new Error(error.message);
 
       const paid = (data || [])
-        .filter((r) => r.invoice_data?.paymentStatus === "Paid")
+        .filter((r) => (r.invoice_data?.paymentStatus || "").toLowerCase() === "paid")
         .slice(0, limit)
         .map((r) => {
           const inv = r.invoice_data || {};
@@ -88,13 +88,16 @@ export async function executeTool(toolName, args, { userId, companyId }) {
       let q = supabase.from("invoices").select("invoice_data, saved_at")
         .eq("user_id", userId)
         .order("saved_at", { ascending: false })
-        .limit(50);
+        .limit(500);
       if (companyId) q = q.eq("company_id", companyId);
       const { data, error } = await q;
       if (error) throw new Error(error.message);
 
       const pending = (data || [])
-        .filter((r) => ["Unpaid", "Partial", "Overdue"].includes(r.invoice_data?.paymentStatus))
+        .filter((r) => {
+          const ps = (r.invoice_data?.paymentStatus || "").toLowerCase();
+          return !r.invoice_data?.paymentStatus || ps === "unpaid" || ps === "partial" || ps === "overdue";
+        })
         .slice(0, limit)
         .map((r) => {
           const inv = r.invoice_data || {};
@@ -127,8 +130,8 @@ export async function executeTool(toolName, args, { userId, companyId }) {
       const overdue = (data || [])
         .filter((r) => {
           const inv = r.invoice_data || {};
-          const ps = inv.paymentStatus || "Unpaid";
-          return (ps === "Unpaid" || ps === "Partial") && inv.dueDate && inv.dueDate < today;
+          const ps = (inv.paymentStatus || "").toLowerCase();
+          return (ps === "unpaid" || ps === "partial") && inv.dueDate && inv.dueDate < today;
         })
         .slice(0, limit)
         .map((r) => {
