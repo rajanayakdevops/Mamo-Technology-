@@ -23,6 +23,16 @@ function fmt(n) {
 
 function formatToolResult(toolName, r) {
   switch (toolName) {
+    case "prepare_create_project": {
+      const p = r.project || {};
+      return `I'll create the following project:\n\n- Name: ${p.name}\n- Client: ${p.client || "Not specified"}\n- Budget: ${fmt(p.totalAmount)} ${p.currency || "INR"}\n- Start: ${p.startDate || "Not specified"}\n- End: ${p.endDate || "Not specified"}\n- Description: ${p.description || "None"}\n\nShall I go ahead and create this? Reply yes to confirm.`;
+    }
+
+    case "confirm_create_project":
+      return r.success
+        ? `Project "${r.name}" created successfully! You can now view it in the Projects section and start adding milestones.`
+        : `Failed to create project: ${r.error || "Unknown error"}`;
+
     case "get_invoice_summary":
       return `Invoice Summary:\n- Total Invoices: ${r.totalInvoices}\n- Total Revenue: ${fmt(r.totalRevenue)}\n- Paid: ${fmt(r.paidAmount)} (${r.paidCount} invoices)\n- Unpaid: ${fmt(r.unpaidAmount)} (${r.unpaidCount} invoices)\n- Partial: ${r.partialCount} invoices`;
 

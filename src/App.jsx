@@ -2563,6 +2563,18 @@ function InvoiceStudio({ authUser, onLogout }) {
     setCreditNotes(prev => prev.filter(n => n.id !== id));
   }
 
+  // ── Supabase Realtime: auto-refresh projects on any DB change ──────────────
+  useEffect(() => {
+    if (!authUser?.id) return;
+    const channel = supabase
+      .channel(`projects-${activeProfileId}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "projects", filter: `user_id=eq.${authUser.id}` },
+        () => { fetchProjects(activeProfileId).then(setProjects).catch(() => {}); }
+      )
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [authUser?.id, activeProfileId]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // ── Projects ──────────────────────────────────────────────────────────────
   async function handleSaveProject(project) {
     await saveProject(project, activeProfileId);

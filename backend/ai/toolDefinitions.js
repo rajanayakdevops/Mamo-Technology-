@@ -189,6 +189,48 @@ export const tools = [
     },
   },
 
+  // ── CREATE PROJECT ─────────────────────────────────────────────────────────
+  {
+    type: "function",
+    function: {
+      name: "prepare_create_project",
+      description: "Extract project details from the user's message and return a confirmation summary before creating. Use when user asks to create a new project. Do NOT save yet — just prepare and confirm.",
+      parameters: {
+        type: "object",
+        properties: {
+          name:        { type: "string",  description: "Project name" },
+          client:      { type: "string",  description: "Client or company name" },
+          totalAmount: { type: "number",  description: "Total project budget amount" },
+          currency:    { type: "string",  description: "Currency code e.g. INR, USD, AED" },
+          startDate:   { type: "string",  description: "Start date in YYYY-MM-DD format" },
+          endDate:     { type: "string",  description: "End date in YYYY-MM-DD format" },
+          description: { type: "string",  description: "Brief project description" },
+        },
+        required: ["name", "totalAmount"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "confirm_create_project",
+      description: "Actually save the project to the database after user confirms. Only call this when user explicitly says yes, confirm, ok, proceed or similar confirmation.",
+      parameters: {
+        type: "object",
+        properties: {
+          name:        { type: "string"  },
+          client:      { type: "string"  },
+          totalAmount: { type: "number"  },
+          currency:    { type: "string"  },
+          startDate:   { type: "string"  },
+          endDate:     { type: "string"  },
+          description: { type: "string"  },
+        },
+        required: ["name", "totalAmount"],
+      },
+    },
+  },
+
   // ── DASHBOARD ─────────────────────────────────────────────────────────────
   {
     type: "function",

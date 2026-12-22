@@ -396,6 +396,57 @@ export async function executeTool(toolName, args, { userId, companyId }) {
       };
     }
 
+    // ── CREATE PROJECT ────────────────────────────────────────────────────
+
+    case "prepare_create_project": {
+      const { name, client, totalAmount, currency, startDate, endDate, description } = args;
+      return {
+        ready: true,
+        project: {
+          name:        name        || "—",
+          client:      client      || "—",
+          totalAmount: totalAmount || 0,
+          currency:    currency    || "INR",
+          startDate:   startDate   || "",
+          endDate:     endDate     || "",
+          description: description || "",
+        },
+        message: "Project details extracted. Awaiting user confirmation.",
+      };
+    }
+
+    case "confirm_create_project": {
+      const { name, client, totalAmount, currency, startDate, endDate, description } = args;
+      const projectId = `proj-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      const now = new Date().toISOString();
+      const projectData = {
+        id:          projectId,
+        name:        name        || "—",
+        client:      client      || "",
+        totalAmount: totalAmount || 0,
+        currency:    currency    || "INR",
+        startDate:   startDate   || "",
+        endDate:     endDate     || "",
+        description: description || "",
+        milestones:  [],
+        createdAt:   now,
+      };
+
+      const insertObj = {
+        id:           projectId,
+        user_id:      userId,
+        project_data: projectData,
+        created_at:   now,
+        updated_at:   now,
+      };
+      if (companyId) insertObj.company_id = companyId;
+
+      const { error } = await supabase.from("projects").insert(insertObj);
+      if (error) throw new Error(error.message);
+
+      return { success: true, projectId, name, message: "Project created successfully." };
+    }
+
     // ── PROJECTS ────────────────────────────────────────────────────────────
 
     case "get_all_projects": {
