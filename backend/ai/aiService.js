@@ -17,6 +17,75 @@ function toGeminiFunctions(openAiTools) {
   }));
 }
 
+function fmt(n) {
+  return "\u20b9" + Number(n || 0).toLocaleString("en-IN");
+}
+
+function formatToolResult(toolName, r) {
+  switch (toolName) {
+    case "get_invoice_summary":
+      return `Invoice Summary:\n- Total Invoices: ${r.totalInvoices}\n- Total Revenue: ${fmt(r.totalRevenue)}\n- Paid: ${fmt(r.paidAmount)} (${r.paidCount} invoices)\n- Unpaid: ${fmt(r.unpaidAmount)} (${r.unpaidCount} invoices)\n- Partial: ${r.partialCount} invoices`;
+
+    case "get_paid_invoices":
+      return `Paid Invoices (${r.count}):\n${(r.invoices || []).map((i, n) => `${n + 1}. ${i.invoiceNumber} — ${i.buyer} — ${fmt(i.amount)} — ${i.date}`).join("\n")}`;
+
+    case "get_pending_invoices":
+      return `Pending Invoices (${r.count}):\n${(r.invoices || []).map((i, n) => `${n + 1}. ${i.invoiceNumber} — ${i.buyer} — ${fmt(i.amount)} — Due: ${i.dueDate || "N/A"} — ${i.status}`).join("\n")}`;
+
+    case "get_overdue_invoices":
+      return `Overdue Invoices (${r.count}):\n${(r.invoices || []).map((i, n) => `${n + 1}. ${i.invoiceNumber} — ${i.buyer} — ${fmt(i.amount)} — Due: ${i.dueDate}`).join("\n")}`;
+
+    case "get_recent_invoices":
+      return `Recent Invoices:\n${(r.invoices || []).map((i, n) => `${n + 1}. ${i.invoiceNumber} — ${i.buyer} — ${fmt(i.amount)} — ${i.status}`).join("\n")}`;
+
+    case "get_invoices_by_customer":
+      return `Invoices for ${r.customer} (${r.count}):\n${(r.invoices || []).map((i, n) => `${n + 1}. ${i.invoiceNumber} — ${fmt(i.amount)} — ${i.status}`).join("\n")}`;
+
+    case "get_revenue_by_month":
+      return `Monthly Revenue:\n${(r.months || []).map(m => `- ${m.month}: ${fmt(m.revenue)}`).join("\n")}`;
+
+    case "get_gst_summary":
+      return `GST Summary:\n- CGST: ${fmt(r.cgst)}\n- SGST: ${fmt(r.sgst)}\n- IGST: ${fmt(r.igst)}\n- Total GST: ${fmt(r.totalGST)}`;
+
+    case "get_all_customers":
+      return `Customers (${r.count}):\n${(r.customers || []).map((c, n) => `${n + 1}. ${c.name}`).join("\n")}`;
+
+    case "get_top_customers":
+      return `Top Customers:\n${(r.customers || []).map((c, n) => `${n + 1}. ${c.name} — ${fmt(c.revenue)}`).join("\n")}`;
+
+    case "get_expense_summary":
+      return `Expense Summary:\n- Total: ${fmt(r.totalExpenses)}\n- Approved: ${fmt(r.approvedAmount)}\n- Pending: ${fmt(r.pendingAmount)}\n- Paid: ${fmt(r.paidAmount)}\n- Rejected: ${fmt(r.rejectedAmount)}`;
+
+    case "get_pending_expenses":
+      return `Pending Expenses (${r.count}):\n${(r.expenses || []).map((e, n) => `${n + 1}. ${e.title} — ${fmt(e.amount)} — ${e.employee} — ${e.status}`).join("\n")}`;
+
+    case "get_expenses_by_category":
+      return `Expenses by Category:\n${(r.categories || []).map((c, n) => `${n + 1}. ${c.category}: ${fmt(c.amount)}`).join("\n")}`;
+
+    case "get_all_employees":
+      return `Employees (${r.count}):\n${(r.employees || []).map((e, n) => `${n + 1}. ${e.name} — ${e.designation || ""} — ${e.department || ""} — ${e.status}`).join("\n")}`;
+
+    case "get_all_projects":
+      return `Projects (${r.count}):\n${(r.projects || []).map((p, n) => {
+        const ms = (p.milestones || []).map(m => `   - ${m.name}: ${fmt(m.amount)} | Due: ${m.dueDate || "N/A"} | ${m.status}`).join("\n");
+        return `${n + 1}. ${p.name} — Client: ${p.client} — Budget: ${fmt(p.totalAmount)} ${p.currency}\n   Start: ${p.startDate || "N/A"} | End: ${p.endDate || "N/A"}\n   Milestones:\n${ms || "   No milestones"}`;
+      }).join("\n\n")}`;
+
+    case "get_dashboard_summary": {
+      const inv = r.invoices || {};
+      const exp = r.expenses || {};
+      const proj = r.projects || {};
+      const projLines = (proj.projects || []).map(p => {
+        const ms = (p.milestones || []).map(m => `     - ${m.name}: ₹${m.amount} | ${m.status}`).join("\n");
+        return `  - ${p.name} (${p.client}) | Budget: ${fmt(p.totalAmount)}\n${ms}`;
+      }).join("\n");
+      return `Business Summary:\n\nInvoices:\n- Total: ${inv.totalInvoices || 0}\n- Revenue: ${fmt(inv.totalRevenue)}\n- Paid: ${fmt(inv.paidAmount)} (${inv.paidCount} invoices)\n- Unpaid: ${fmt(inv.unpaidAmount)} (${inv.unpaidCount} invoices)\n\nCustomers: ${r.totalCustomers || 0}\n\nExpenses:\n- Total: ${fmt(exp.totalExpenses)}\n- Approved: ${fmt(exp.approvedAmount)}\n- Pending: ${fmt(exp.pendingAmount)}\n\nProjects (${proj.count || 0}):\n${projLines || "  No projects"}`;
+    }
+
+    default:
+      return `Data: ${JSON.stringify(r)}`;
+  }
+}
 function sanitizeInput(text) {
   return text.replace(/[<>]/g, "").slice(0, 500).trim();
 }
@@ -53,6 +122,11 @@ export async function runAIChat({ message, history = [], userId, companyId }) {
     systemInstruction: SYSTEM_PROMPT,
     tools: [{ functionDeclarations: toGeminiFunctions(tools) }],
   });
+  // No tools on second call — forces Gemini to respond with text instead of calling another tool
+  const modelNoTools = genAI.getGenerativeModel({
+    model: "gemini-2.5-flash",
+    systemInstruction: SYSTEM_PROMPT,
+  });
 
   const safeMessage = sanitizeInput(message);
 
@@ -83,12 +157,14 @@ export async function runAIChat({ message, history = [], userId, companyId }) {
     toolResult = { error: err.message };
   }
 
-  // Second call — use the EXACT model response parts (preserves thought_signature for gemini-2.5)
-  const finalResult = await model.generateContent({
+  // Format tool result as clean readable text before sending to Gemini
+  const formattedData = formatToolResult(toolName, toolResult);
+
+  // Second call — pass formatted plain text, Gemini just needs to present it nicely
+  const finalResult = await modelNoTools.generateContent({
     contents: [
       ...contents,
-      { role: "model", parts: response.candidates[0].content.parts },
-      { role: "user", parts: [{ functionResponse: { name: toolName, response: toolResult } }] },
+      { role: "user", parts: [{ text: `Here is the data:\n\n${formattedData}\n\nPresent this to the user in a friendly, concise way.` }] },
     ],
   });
 

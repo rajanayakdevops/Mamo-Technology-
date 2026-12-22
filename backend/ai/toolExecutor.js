@@ -434,17 +434,18 @@ export async function executeTool(toolName, args, { userId, companyId }) {
     // ── DASHBOARD ───────────────────────────────────────────────────────────
 
     case "get_dashboard_summary": {
-      // Reuse invoice summary + customer count + expense summary in parallel
-      const [invResult, custResult, expResult] = await Promise.all([
+      const [invResult, custResult, expResult, projResult] = await Promise.all([
         executeTool("get_invoice_summary", {}, { userId, companyId }),
-        executeTool("get_all_customers", { limit: 1 }, { userId, companyId }),
+        executeTool("get_all_customers", { limit: 100 }, { userId, companyId }),
         executeTool("get_expense_summary", {}, { userId, companyId }).catch(() => null),
+        executeTool("get_all_projects", {}, { userId, companyId }).catch(() => null),
       ]);
 
       return {
         invoices: invResult,
         totalCustomers: custResult.count,
         expenses: expResult,
+        projects: projResult,
       };
     }
 
