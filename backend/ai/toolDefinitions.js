@@ -260,6 +260,36 @@ export const tools = [
     },
   },
 
+  // ── DELETE CUSTOMER ─────────────────────────────────────────────────────────
+  {
+    type: "function",
+    function: {
+      name: "prepare_delete_customer",
+      description: "Ask for confirmation before deleting a customer. Use when user asks to delete or remove an existing customer. Do NOT delete yet — just confirm.",
+      parameters: {
+        type: "object",
+        properties: {
+          customerName: { type: "string", description: "Name of the customer or company to delete" },
+        },
+        required: ["customerName"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "confirm_delete_customer",
+      description: "Actually delete the customer from the database after user confirms. Only call this when user explicitly says yes, confirm, ok, proceed or similar confirmation.",
+      parameters: {
+        type: "object",
+        properties: {
+          customerName: { type: "string" },
+        },
+        required: ["customerName"],
+      },
+    },
+  },
+
   // ── CREATE CUSTOMER ─────────────────────────────────────────────────────────
   {
     type: "function",

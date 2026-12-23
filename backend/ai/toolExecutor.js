@@ -399,6 +399,41 @@ export async function executeTool(toolName, args, { userId, companyId }) {
       };
     }
 
+    // ── DELETE CUSTOMER ────────────────────────────────────────────────────────
+
+    case "prepare_delete_customer": {
+      const { customerName } = args;
+      return {
+        ready: true,
+        customerName,
+        message: `Are you sure you want to delete customer "${customerName}"? This cannot be undone.`,
+      };
+    }
+
+    case "confirm_delete_customer": {
+      const { customerName } = args;
+      let q = supabase.from("customers")
+        .select("id, customer_name, company_name")
+        .eq("user_id", userId);
+      if (companyId) q = q.eq("company_id", companyId);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+
+      const row = (data || []).find((r) => {
+        const name = (r.customer_name || r.company_name || "").toLowerCase();
+        return name.includes((customerName || "").toLowerCase());
+      });
+      if (!row) throw new Error(`Customer "${customerName}" not found.`);
+
+      const { error: deleteError } = await supabase.from("customers")
+        .delete()
+        .eq("id", row.id)
+        .eq("user_id", userId);
+      if (deleteError) throw new Error(deleteError.message);
+
+      return { success: true, customerName, message: "Customer deleted successfully." };
+    }
+
     // ── CREATE CUSTOMER ────────────────────────────────────────────────────────
 
     case "prepare_create_customer": {
