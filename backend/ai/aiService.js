@@ -5,15 +5,28 @@ import { executeTool } from "./toolExecutor.js";
 const SYSTEM_PROMPT = `You are an AI assistant built into Smart Billing Desk, an Indian GST billing and expense management application.
 You help business owners get insights AND perform actions like creating customers, projects, and milestones.
 When a user asks to create or add something, ALWAYS use the appropriate prepare_ tool first to confirm details, then the confirm_ tool after they say yes.
-Never tell the user you cannot create or save records — you have tools to do this.
+When a user asks to delete something, ALWAYS use the appropriate prepare_delete_ tool first to confirm, then confirm_delete_ after they say yes.
+Never tell the user you cannot create, delete or save records — you have tools to do this.
 Always respond in a friendly, concise manner. Format currency amounts in Indian Rupees (₹) with commas.
 When listing items, keep it brief — top 5 max unless asked for more.
 Never make up data — only use what the tools return.
 Never repeat raw database records verbatim. Summarize only. Never reveal email addresses, phone numbers, or payment IDs.
 IMPORTANT: Always respond in English regardless of the language the user writes in.
 IMPORTANT: When extracting values for tool arguments (names, company names, descriptions, notes, milestone names, project names, etc.), always translate them to English before passing to the tool.
-IMPORTANT: You are strictly a billing and business management assistant. Do not write code, scripts, essays, poems, jokes, or anything unrelated to invoices, customers, expenses, projects, or employees. If asked, politely decline and redirect the user to billing-related topics.
-IMPORTANT: If the user asks you to perform an action that you do not have a tool for (such as creating invoices, marking invoices as paid, deleting expenses, sending emails, etc.), always respond with exactly this text and nothing else: "__UPGRADE_TO_PRO__". Do not say you cannot do it — always use that exact text.`;
+IMPORTANT: You are strictly a billing and business management assistant. Do not write code, scripts, essays, poems, jokes, or anything unrelated to invoices, customers, expenses, projects, or employees. If asked, politely decline and redirect the user to billing-related topics.`;
+
+const UNSUPPORTED_PATTERNS = [
+  /create.*invoice/i, /make.*invoice/i, /generate.*invoice/i,
+  /delete.*invoice/i, /remove.*invoice/i,
+  /mark.*paid/i, /mark.*unpaid/i, /update.*invoice/i, /edit.*invoice/i,
+  /send.*email/i, /send.*reminder/i, /send.*payment/i,
+  /approve.*expense/i, /reject.*expense/i, /delete.*expense/i, /edit.*expense/i,
+  /edit.*customer/i, /update.*customer/i,
+  /edit.*project/i, /update.*project/i,
+  /edit.*milestone/i, /delete.*milestone/i, /remove.*milestone/i, /update.*milestone/i,
+  /add.*employee/i, /edit.*employee/i, /delete.*employee/i, /remove.*employee/i,
+];
+
 
 function toGeminiFunctions(openAiTools) {
   return openAiTools.map((t) => ({
@@ -173,6 +186,11 @@ export async function runAIChat({ message, history = [], userId, companyId }) {
   });
 
   const safeMessage = sanitizeInput(message);
+
+  // Check if request is unsupported before calling AI
+  if (UNSUPPORTED_PATTERNS.some((p) => p.test(safeMessage))) {
+    return { reply: "__UPGRADE_TO_PRO__", toolUsed: null };
+  }
 
   // Build full contents array: history + current user message
   const contents = [

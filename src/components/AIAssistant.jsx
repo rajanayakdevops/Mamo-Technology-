@@ -66,18 +66,18 @@ function inlineFormat(text) {
 // ── styles (scoped, injected once) ────────────────────────────────────────────
 const CSS = `
 .ai-fab {
-  position: fixed; bottom: 28px; right: 28px; z-index: 9000;
+  position: fixed; z-index: 9000;
   width: 52px; height: 52px; border-radius: 50%;
   background: linear-gradient(135deg, #6366f1, #8b5cf6);
   border: none; cursor: pointer; color: #fff;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 4px 20px rgba(99,102,241,0.45);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: box-shadow 0.2s;
 }
-.ai-fab:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(99,102,241,0.55); }
+.ai-fab:hover { box-shadow: 0 6px 28px rgba(99,102,241,0.55); }
 
 .ai-panel {
-  position: fixed; bottom: 92px; right: 28px; z-index: 9000;
+  position: fixed; z-index: 9000;
   width: 360px; max-width: calc(100vw - 40px);
   background: var(--surface1, #fff);
   border: 1.5px solid var(--border, #e5e7eb);
@@ -233,6 +233,35 @@ const UpgradeCard = () => (
 
 export default function AIAssistant({ companyId }) {
   const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState({ right: 28, bottom: 28 });
+  const dragRef = useRef({ dragging: false, startX: 0, startY: 0, startRight: 0, startBottom: 0 });
+
+  function onHeaderMouseDown(e) {
+    e.preventDefault();
+    const d = dragRef.current;
+    d.dragging = true;
+    d.startX = e.clientX;
+    d.startY = e.clientY;
+    d.startRight = pos.right;
+    d.startBottom = pos.bottom;
+
+    function onMouseMove(ev) {
+      if (!d.dragging) return;
+      const dx = ev.clientX - d.startX;
+      const dy = ev.clientY - d.startY;
+      setPos({
+        right: Math.max(8, d.startRight - dx),
+        bottom: Math.max(8, d.startBottom - dy),
+      });
+    }
+    function onMouseUp() {
+      d.dragging = false;
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mouseup", onMouseUp);
+    }
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mouseup", onMouseUp);
+  }
   const [messages, setMessages] = useState([
     { role: "bot", text: "Hi! I'm your Smart Billing Desk assistant. Ask me anything about your invoices, payments, expenses, or customers." },
   ]);
@@ -389,15 +418,21 @@ export default function AIAssistant({ companyId }) {
   return (
     <>
       {/* Floating button */}
-      <button className="ai-fab" onClick={() => setOpen((o) => !o)} title="AI Assistant" type="button">
+      <button
+        className="ai-fab"
+        onClick={() => setOpen((o) => !o)}
+        title="AI Assistant"
+        type="button"
+        style={{ bottom: pos.bottom, right: pos.right }}
+      >
         {open ? <IconClose /> : <IconBot />}
       </button>
 
       {/* Chat panel */}
       {open && (
-        <div className="ai-panel">
+        <div className="ai-panel" style={{ bottom: pos.bottom + 64, right: pos.right }}>
           {/* Header */}
-          <div className="ai-header">
+          <div className="ai-header" onMouseDown={onHeaderMouseDown} style={{ cursor: "grab" }}>
             <div className="ai-header-title">
               <IconBot /> AI Assistant
             </div>
