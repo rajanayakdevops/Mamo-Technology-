@@ -234,6 +234,10 @@ export default function AIAssistant({ companyId }) {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
+  useEffect(() => {
+    if (!loading && open) textareaRef.current?.focus();
+  }, [loading, open]);
+
   // Auto-resize textarea
   useEffect(() => {
     const el = textareaRef.current;
