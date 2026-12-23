@@ -212,7 +212,25 @@ const SUGGESTIONS = [
   "Recent invoices",
 ];
 
-// ── component ─────────────────────────────────────────────────────────────────
+const UpgradeCard = () => (
+  <div style={{
+    background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+    borderRadius: 12, padding: "14px 16px", color: "#fff",
+    display: "flex", flexDirection: "column", gap: 8,
+  }}>
+    <div style={{ fontSize: "1.1rem", fontWeight: 700 }}>Pro Feature</div>
+    <div style={{ fontSize: "0.8rem", opacity: 0.92, lineHeight: 1.5 }}>
+      This feature is available on the <strong>Pro plan</strong>. Upgrade now to unlock advanced billing automation, invoice creation, expense management, and much more.
+    </div>
+    <div style={{
+      marginTop: 4, background: "#fff", color: "#6366f1",
+      borderRadius: 8, padding: "7px 14px", fontSize: "0.8rem",
+      fontWeight: 700, textAlign: "center", cursor: "default",
+    }}>Upgrade to Pro</div>
+  </div>
+);
+
+
 export default function AIAssistant({ companyId }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([
@@ -393,7 +411,7 @@ export default function AIAssistant({ companyId }) {
             {messages.map((m, i) => (
               <div key={i} className={`ai-msg ai-msg--${m.role}`}>
                 <div className="ai-msg-avatar">{m.role === "bot" ? "AI" : "You"}</div>
-                <div className="ai-msg-bubble">{m.role === "bot" ? renderMarkdown(m.text) : m.text}</div>
+                <div className="ai-msg-bubble">{m.role === "bot" ? (m.text === "__UPGRADE_TO_PRO__" ? <UpgradeCard /> : renderMarkdown(m.text)) : m.text}</div>
               </div>
             ))}
             {loading && (

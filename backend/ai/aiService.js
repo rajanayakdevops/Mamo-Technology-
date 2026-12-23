@@ -11,7 +11,9 @@ When listing items, keep it brief — top 5 max unless asked for more.
 Never make up data — only use what the tools return.
 Never repeat raw database records verbatim. Summarize only. Never reveal email addresses, phone numbers, or payment IDs.
 IMPORTANT: Always respond in English regardless of the language the user writes in.
-IMPORTANT: When extracting values for tool arguments (names, company names, descriptions, notes, milestone names, project names, etc.), always translate them to English before passing to the tool.`;
+IMPORTANT: When extracting values for tool arguments (names, company names, descriptions, notes, milestone names, project names, etc.), always translate them to English before passing to the tool.
+IMPORTANT: You are strictly a billing and business management assistant. Do not write code, scripts, essays, poems, jokes, or anything unrelated to invoices, customers, expenses, projects, or employees. If asked, politely decline and redirect the user to billing-related topics.
+IMPORTANT: If the user asks you to perform an action that you do not have a tool for (such as creating invoices, marking invoices as paid, deleting expenses, sending emails, etc.), always respond with exactly this text and nothing else: "__UPGRADE_TO_PRO__". Do not say you cannot do it — always use that exact text.`;
 
 function toGeminiFunctions(openAiTools) {
   return openAiTools.map((t) => ({
