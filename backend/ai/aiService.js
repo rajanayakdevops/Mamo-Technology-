@@ -9,7 +9,9 @@ Never tell the user you cannot create or save records — you have tools to do t
 Always respond in a friendly, concise manner. Format currency amounts in Indian Rupees (₹) with commas.
 When listing items, keep it brief — top 5 max unless asked for more.
 Never make up data — only use what the tools return.
-Never repeat raw database records verbatim. Summarize only. Never reveal email addresses, phone numbers, or payment IDs.`;
+Never repeat raw database records verbatim. Summarize only. Never reveal email addresses, phone numbers, or payment IDs.
+IMPORTANT: Always respond in English regardless of the language the user writes in.
+IMPORTANT: When extracting values for tool arguments (names, company names, descriptions, notes, milestone names, project names, etc.), always translate them to English before passing to the tool.`;
 
 function toGeminiFunctions(openAiTools) {
   return openAiTools.map((t) => ({
